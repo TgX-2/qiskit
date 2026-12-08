@@ -1,0 +1,117 @@
+body.jp-Notebook {
+  background: #f7f8fa;
+}
+
+body.jp-Notebook > main {
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 40px 0 64px;
+}
+
+.jp-Notebook .jp-MarkdownCell {
+  margin-bottom: 16px;
+}
+
+.jp-Notebook .jp-MarkdownCell .jp-RenderedMarkdown {
+  padding-inline: 8px;
+}
+
+.jp-Notebook .jp-CodeCell .jp-Cell-inputWrapper,
+.jp-Notebook .jp-CodeCell .jp-Cell-outputWrapper {
+  border-right: 1px solid #e5e7eb;
+  border-left: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+.jp-Notebook .jp-CodeCell .jp-Cell-inputWrapper {
+  border-top: 1px solid #e5e7eb;
+  border-radius: 6px 6px 0 0;
+}
+
+.jp-Notebook .jp-CodeCell .jp-Cell-outputWrapper {
+  border-bottom: 1px solid #e5e7eb;
+  border-radius: 0 0 6px 6px;
+}
+
+.jp-Notebook .jp-CodeCell .jp-InputArea {
+  padding-block: 12px;
+}
+
+.jp-Notebook .jp-CodeCell .jp-OutputArea {
+  padding-block: 12px;
+}
+
+.jp-Notebook .jp-RenderedImage img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.jp-Notebook .jp-RenderedText {
+  overflow-x: auto;
+}
+
+@media (max-width: 560px) {
+  body.jp-Notebook > main {
+    width: calc(100% - 24px);
+    padding-block: 24px 40px;
+  }
+
+  .jp-Notebook .jp-MarkdownCell .jp-RenderedMarkdown {
+    padding-inline: 4px;
+  }
+}
+
+.article-navigation {
+  width: min(860px, calc(100% - 32px));
+  margin: 48px auto 32px;
+  padding-top: 24px;
+  border-top: 1px solid #e8e8e8;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.article-navigation a {
+  min-height: 84px;
+  padding: 14px 16px;
+  border: 1px solid #e1e1e1;
+  border-radius: 6px;
+  color: #171717;
+  text-decoration: none;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.article-navigation a:hover {
+  border-color: #999;
+  background: #fafafa;
+}
+
+.article-navigation .next {
+  text-align: right;
+}
+
+.article-navigation .nav-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #777;
+  font-size: 12px;
+}
+
+.article-navigation .nav-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .article-navigation {
+    width: calc(100% - 32px);
+    grid-template-columns: 1fr;
+  }
+
+  .article-navigation .next {
+    text-align: left;
+  }
+}

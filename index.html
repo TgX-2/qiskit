@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Danh mục các notebook và bản HTML về những circuit lượng tử.">
+  <title>Quantum Circuit Archive</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #171717;
+      background: #fff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid #171717; outline-offset: 3px; }
+
+    .page { width: min(880px, calc(100% - 48px)); margin-inline: auto; }
+    .header { border-bottom: 1px solid #e8e8e8; }
+    .header-inner {
+      display: flex;
+      min-height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { font-size: 13px; font-weight: 650; letter-spacing: -.02em; text-decoration: none; }
+    .brand span { padding-inline: 5px; color: #a0a0a0; font-weight: 400; }
+    .header-label { color: #777; font-size: 11px; }
+
+    main { padding-block: 54px 80px; }
+    h1 { margin: 0 0 32px; font-size: 27px; font-weight: 550; letter-spacing: -.045em; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    thead { border-bottom: 1px solid #dcdcdc; }
+    th { padding: 0 14px 12px; color: #777; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    th:first-child, td:first-child { padding-left: 0; }
+    th:last-child, td:last-child { padding-right: 0; }
+    tbody tr { border-bottom: 1px solid #ededed; }
+    td { padding: 17px 14px; vertical-align: middle; }
+    .circuit-name { font-size: 14px; font-weight: 550; }
+    .files { display: flex; flex-wrap: wrap; gap: 8px; }
+    .file-link {
+      display: inline-flex;
+      min-height: 30px;
+      align-items: center;
+      gap: 7px;
+      padding: 0 10px;
+      border: 1px solid #e5e5e5;
+      border-radius: 4px;
+      color: #333;
+      font-size: 11px;
+      text-decoration: none;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .file-link:hover { border-color: #999; background: #fafafa; }
+    .file-type { color: #888; font-size: 9px; letter-spacing: .04em; }
+
+    @media (max-width: 560px) {
+      .page { width: calc(100% - 32px); }
+      .header-inner { min-height: 58px; }
+      .header-label { font-size: 10px; }
+      main { padding-block: 38px 56px; }
+      h1 { margin-bottom: 24px; font-size: 24px; }
+      th { padding-inline: 8px; }
+      td { padding: 14px 8px; }
+      .circuit-name { font-size: 12px; }
+      .files { gap: 6px; }
+      .file-link { min-height: 28px; gap: 5px; padding-inline: 7px; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="page header-inner">
+      <a class="brand" href="./">Qiskit<span>/</span>Circuits</a>
+      <span class="header-label">Archive</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1>Circuits</h1>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Circuit</th>
+          <th scope="col">Files</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="circuit-name">qiskit_all</td>
+          <td><div class="files">
+            <a class="file-link" href="site/qiskit_all.html">Xem code <span class="file-type">Python</span></a>
+            <a class="file-link" href="code/qiskit_all.py">Tải source <span class="file-type">.py</span></a>
+          </div></td>
+        </tr>
+
+        <tr>
+          <td class="circuit-name">Phase estimate</td>
+          <td><div class="files">
+            <a class="file-link" href="code/.py">Xem code <span class="file-type">Python</span></a>
+            <a class="file-link" href="site/qpe.html">Xem notebook <span class="file-type">HTML</span></a>
+            <!-- <a class="file-link" href="ipynp/.ipynb">Tải source <span class="file-type">.ipynb</span></a> -->
+          </div></td>
+        </tr>
+  
+
+        <tr>
+          <td class="circuit-name"></td>
+          <td><div class="files">
+            <a class="file-link" href="code/.py">Xem code <span class="file-type">Python</span></a>
+            <a class="file-link" href="site/.html">Xem notebook <span class="file-type">HTML</span></a>
+            <!-- <a class="file-link" href="ipynp/.ipynb">Tải source <span class="file-type">.ipynb</span></a> -->
+          </div></td>
+        </tr>
+  
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
