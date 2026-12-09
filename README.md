@@ -1,21 +1,12 @@
-qiskit
+# qiskit
 
 
-
-Một số mạch mà tôi đã gõ ra, không template ;)
-
-
-
-\# 0. 
-
-
+# 0. 
 
 | Tên file | Link | Note |
-
 | :---: | :---: | :---: |
-
-| qiskit\_all | !\[web](site/qiskit\_all.html) | bits/stdc++.h của qiskit |
-
+| qiskit\_all | [web](https://tgx-2.github.io/site/qiskit_all.html) | bits/stdc++.h của qiskit |
+| Deutsch - Jozsa| [web](https://tgx-2.github.io/site/deutsch-jozsa.html) | | 
 
 
 
