@@ -1,0 +1,13 @@
+[project]
+name = "qiskit-study"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.2",
+    "pylatexenc>=2.11",
+    "qiskit>=2.6.3",
+    "qiskit-aer>=0.18.4",
+    "qiskit-ibm-runtime>=0.52.1",
+]
