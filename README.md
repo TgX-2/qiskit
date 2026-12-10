@@ -1,6 +1,6 @@
-# qiskit-lab
+# qiskit
 
-Môi trường thực hành, mô phỏng mạch lượng tử và thử nghiệm các thuật toán lượng tử sử dụng **Qiskit**.
+Cách setup môi trường cho **qiskit**.
 
 ## Yêu cầu hệ thống
 
@@ -8,15 +8,13 @@ Môi trường thực hành, mô phỏng mạch lượng tử và thử nghiệm
 * **Trình quản lý gói:** `pip` phiên bản mới nhất
 * **IDE gợi ý:** VS Code (kèm extension *Python* và *Jupyter*) hoặc JupyterLab
 
-\---
-
 ## Hướng dẫn cài đặt môi trường
 
 ### 1\. Clone repository
 
 ```bash
-git clone https://github.com/TgX-2/qiskit-lab.git
-cd qiskit-lab
+git clone https://github.com/TgX-2/qiskit.git
+cd qiskit
 ```
 
 ### 2\. Tạo và kích hoạt môi trường ảo (`.venv`)
@@ -60,8 +58,6 @@ python -m pip install --upgrade pip
 pip install qiskit qiskit-aer qiskit-ibm-runtime matplotlib pylatexenc ipykernel jupyter
 ```
 
-> \*\*Lưu ý:\*\* Gói `pylatexenc` là bắt buộc nếu bạn muốn vẽ mạch lượng tử bằng Matplotlib (`circuit.draw("mpl")`).
-
 ### 4\. Đăng ký Kernel cho Jupyter Notebook
 
 Để chạy các file `.ipynb` trên môi trường `.venv` vừa tạo:
@@ -69,8 +65,7 @@ pip install qiskit qiskit-aer qiskit-ibm-runtime matplotlib pylatexenc ipykernel
 ```bash
 python -m ipykernel install --user --name=qiskit-lab --display-name "Python (qiskit-lab)"
 ```
-
-\---
+---
 
 ## Kiểm tra cài đặt
 
@@ -80,7 +75,7 @@ Chạy nhanh đoạn lệnh sau trong terminal để xác nhận Qiskit và bộ
 python -c "import qiskit, qiskit\_aer; print('Qiskit:', qiskit.\_\_version\_\_); print('Aer:', qiskit\_aer.\_\_version\_\_)"
 ```
 
-\---
+---
 
 ## Quản lý thư viện khi cập nhật dự án
 
