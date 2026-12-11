@@ -2,6 +2,8 @@
 
 Cách setup môi trường cho **qiskit**.
 
+Live Github pages ở đây: [web](https://tgx-2.github.io/qiskit).
+
 ## Yêu cầu hệ thống
 
 * **Python:** Phiên bản `3.10` – `3.12` (khuyên dùng)
