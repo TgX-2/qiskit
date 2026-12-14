@@ -158,7 +158,11 @@
       <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
         <tr><td class="circuit-name">Quantum Walk (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Graph theory, tensor products, Diffuser.</td></tr>
         <tr><td class="circuit-name">Quantum Amplitude Estimation (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Amplitude amplification, QPE.</td></tr>
-        <tr><td class="circuit-name">Generalized Amplitude Amplification (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Grover algorithm, Householder reflections.</td></tr>
+        
+        <tr><td class="circuit-name">Generalized Amplitude Amplification</td><td><div class="files">
+          <a class="file-link" href="site/generalized-amplitude-amplification.html">Site<span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynp/generalized-amplitude-amplification.ipynb">Jupyter<span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Grover algorithm.</td></tr>
         
         <tr><td class="circuit-name">Grover's Search</td><td><div class="files">
           <a class="file-link" href="site/grover-search.html">Site<span class="file-type">.html</span></a>
@@ -172,12 +176,27 @@
       <h1>6. Oracle / Black-Box Algorithms</h1>
       <p class="category-description">Foundational algorithms demonstrating quantum–classical query complexity separations.</p>
       <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
-        <tr><td class="circuit-name">Simon Algorithm</td><td><div class="files"><a class="file-link" href="site/simon.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/simon.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Modulo-2 inner products, H^n, Gaussian elimination over F₂.</td></tr>
-        <tr><td class="circuit-name">Bernstein–Vazirani Algorithm</td><td><div class="files"><a class="file-link" href="site/bernstein-vazirani.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/bernstein-vazirani.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Deutsch–Jozsa algorithm, Phase Kickback, H^n.</td></tr>
-        <tr><td class="circuit-name">Deutsch–Jozsa Algorithm</td><td><div class="files"><a class="file-link" href="site/deutsch-jozsa.html">Site <span class="file-type">.html</span></a><a class="file-link" href="code/deutsch-jozsa.py">Code <span class="file-type">.py</span></a><a class="file-link" href="ipynp/deutsch-jozsa.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Deutsch algorithm, Phase Kickback.</td></tr>
+        
+        <tr><td class="circuit-name">Simon Algorithm</td><td><div class="files">
+          <a class="file-link" href="site/simon.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynp/simon.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Modulo-2 inner products, H^n, Gaussian elimination over F₂.</td></tr>
+        
+        <tr><td class="circuit-name">Bernstein–Vazirani Algorithm</td><td><div class="files">
+          <a class="file-link" href="site/bernstein-vazirani.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynp/bernstein-vazirani.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Deutsch–Jozsa algorithm, Phase Kickback, H^n.</td></tr>
+        
+        <tr><td class="circuit-name">Deutsch–Jozsa Algorithm</td><td><div class="files">
+          <a class="file-link" href="site/deutsch-jozsa.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="code/deutsch-jozsa.py">Code <span class="file-type">.py</span></a>
+          <a class="file-link" href="ipynp/deutsch-jozsa.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Deutsch algorithm, Phase Kickback.</td></tr>
+        
         <tr><td class="circuit-name">Deutsch Algorithm</td><td><div class="files">
           <a class="file-link" href="site/deutsch.html">Site<span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/deutsch.ipynb">Jupyter<span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Phase Kickback.</td></tr>
+          <a class="file-link" href="ipynp/deutsch.ipynb">Jupyter<span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Phase Kickback.</td></tr>
       </tbody></table>
     </section>
 
@@ -197,7 +216,11 @@
         
         
         <tr><td class="circuit-name">Dynamic Circuits (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Partial measurement, classical registers, feed-forward control.</td></tr>
-        <tr><td class="circuit-name">Transpilation &amp; Benchmark A/B</td><td><div class="files"><a class="file-link" href="site/benchmark-a-b.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/benchmark-a-b.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Basis gates, circuit depth, state fidelity.</td></tr>
+        
+        <tr><td class="circuit-name">Transpilation &amp; Benchmark A/B</td><td><div class="files">
+          <a class="file-link" href="site/benchmark-a-b.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynp/benchmark-a-b.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Basis gates, circuit depth, state fidelity.</td></tr>
         
         
         <tr><td class="circuit-name">SWAP Test &amp; Hadamard Test</td><td><div class="files">
@@ -206,7 +229,11 @@
           </td><td class="prerequisites">CSWAP, controlled U, measurement probabilities.</td></tr>
         
         
-        <tr><td class="circuit-name">Phase Kickback</td><td><div class="files"><a class="file-link" href="site/phase-kickback.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/phase-kickback.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Tensor products, CX/CZ/CP, relative phase.</td></tr>
+        <tr><td class="circuit-name">Phase Kickback</td><td><div class="files">
+          <a class="file-link" href="site/phase-kickback.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynp/phase-kickback.ipynb">Jupyter <span class="file-type">.ipynb</span></a>
+        </div></td><td class="prerequisites">Tensor products, CX/CZ/CP, relative phase.</td></tr>
+
       </tbody></table>
     </section>
 
