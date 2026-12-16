@@ -19,7 +19,7 @@ Khuyến khích đọc theo lộ trình này để từ khó đến dễ, từ c
 
 ### Nền tảng, Vướng víu & Giao thức cơ bản
 1. Chồng chập, Cổng cơ bản 1–2 qubit & Tạo số ngẫu nhiên lượng tử (QRNG) — Làm quen với mặt cầu Bloch, ma trận Unitary và quy tắc Born khi đo.
-Trạng thái vướng víu đa qubit (Bell States, GHZ State, W State) — Tạo tương quan lượng tử bằng cặp cổng H và CX.
+2. Trạng thái vướng víu đa qubit (Bell States, GHZ State, W State) — Tạo tương quan lượng tử bằng cặp cổng H và CX.
 3. Phase Kickback (Dội pha ngược) — Cơ chế cốt lõi đẩy trị riêng từ thanh ghi mục tiêu ngược lên pha của qubit điều khiển.
 4. Mạch động & Phép đo giữa mạch (Dynamic Circuits & Mid-Circuit Measurement) — Đọc bit cổ điển ngay giữa mạch và rẽ nhánh bằng if_test.
 5. Viễn tải lượng tử (Quantum Teleportation) & Mã hóa siêu đặc (Superdense Coding) — Kết hợp cặp rối Bell (#2) và phép đo giữa mạch (#4) để truyền thông tin.
@@ -27,22 +27,22 @@ Trạng thái vướng víu đa qubit (Bell States, GHZ State, W State) — Tạ
 7. Phân phối khóa lượng tử (BB84 & E91) — Ứng dụng đo trên hai cơ sở không trực giao ($Z, X$) và định lý No-Cloning vào bảo mật.
 
 ### Thuật toán Oracle / Hộp đen cổ điển
-8. Thuật toán Deutsch — Bài toán 1-bit đơn giản nhất kết hợp chồng chập (#1) và Phase Kickback (#3).
+8. Thuật toán Deutsch — Bài toán đơn giản nhất, là sự kết hợp giữa Superposition (#1) và Phase Kickback (#3).
 9. Thuật toán Deutsch–Jozsa — Mở rộng thuật toán Deutsch (#8) lên $n$ qubit với biến đổi $H^{\otimes n}$.
 10. Thuật toán Bernstein–Vazirani — Dùng cùng khung mạch Deutsch–Jozsa (#9) để khôi phục chuỗi bí mật $s$ sau 1 truy vấn.
-11. Thuật toán Simon — Nâng cấp lên hàm 2-1 có chu kỳ $s$, kết hợp giao thoa lượng tử với giải hệ tuyến tính trên $\mathbb{F}_2$.
+11. Thuật toán Simon — Nâng cấp lên hàm 2-1 có chu kỳ $s$, kết hợp quantum interference và linear algebra để giải hệ $\mathbb{F}_2$.
 
 ### Kỹ thuật thiết kế & Biên dịch mạch
-12. Tính toán thuận nghịch & Xóa rác (Reversible Computing, Uncomputation & Quantum Adders) — Tự dựng mạch số học (CX, CCX) và xóa qubit phụ trợ về $\vert{}0\rangle$ để không phá hỏng giao thoa.
+12. Reversible Computing, Uncomputation & Quantum Adders — Tự dựng mạch số học (AND, NAND, OR, NOR, CX, CCX, CSWAP) và set qubit ancilla về $\vert{}0\rangle$ để không phá hỏng giao thoa.
 13. SWAP Test & Hadamard Test — Dùng 1 qubit phụ trợ để đo trực tiếp độ chồng lấp $\vert{}\langle \psi\vert{}\phi\rangle\vert{}^2$ hoặc giá trị kỳ vọng $\langle\psi\vert{}U\vert{}\psi\rangle$.
 14. Phân rã cổng Unitary tổng quát (ZYZ Decomposition, Định lý Barenco, phân rã Toffoli) — Biến mọi ma trận Unitary thành chuỗi cổng cơ bản RZ, RY, CX.
 15. Biên dịch mạch & Đánh giá nhiễu phần cứng (Transpilation & Benchmark A/B) — Tối ưu độ sâu mạch và đo suy giảm độ trung thực trên các FakeBackend.
 
 ### Khuếch đại biên độ & Bước đi ngẫu nhiên
-16. Thuật toán tìm kiếm Grover (Grover's Search) — Dùng Phase Kickback (#3) và bộ phản xạ Diffuser để tăng tốc tìm kiếm lên $O(\sqrt{N})$.
-17. Tổng quát hóa Khuếch đại biên độ (Amplitude Amplification) — Mở rộng Grover (#16) cho một quy trình chuẩn bị trạng thái $\mathcal{A}$ bất kỳ.
-18. Pha loãng không gian (Space Dilution) — Thật ra nằm trong 17. nhưng mà hay quá nên viết thành 1 bài riêng. 
-19. Quantum Walks (Bước đi ngẫu nhiên lượng tử rời rạc & liên tục) — Dùng thanh ghi đồng xu và toán tử dịch chuyển để lan truyền nhanh trên đồ thị.
+16. Grover's Search — Dùng Phase Kickback (#3) và bộ phản xạ Diffuser, tăng tốc tìm kiếm lên $O(\sqrt{N})$.
+17. Amplitude Amplification — Mở rộng Grover (#16) cho một quy trình chuẩn bị trạng thái $\mathcal{A}$ bất kỳ.
+18. Space Dilution — Một kỹ thuật toán ưu hóa độ chính xác lên 100%. 
+19. Quantum Walks — Dùng thanh ghi đồng xu và toán tử dịch chuyển để lan truyền nhanh trên đồ thị.
 
 ### Biến đổi Fourier & Ước lượng pha
 20. Quantum Fourier Transform (QFT) & Approximate QFT — Chuyển trạng thái sang miền tần số bằng mạng cổng H, CP và SWAP.
