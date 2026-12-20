@@ -7817,6 +7817,21 @@ a.anchor-link {
 <p>Mọi ma trận quay góc $\theta$ đều có hai giá trị riêng $\lambda_+ = e^{+i\theta}$ và $\lambda_- = e^{-i\theta} = e^{i(2\pi - \theta)}$ (tức $G|\lambda_\pm\rangle = \lambda_\pm|\lambda_\pm\rangle$).</p>
 <p>Vì vậy, ý tưởng của Quantum Counting là đưa $G$ vào bên trong QPE để ước lượng pha $\varphi \in [0, 1)$ trong $\lambda_\pm = e^{2\pi i\varphi_\pm}$, cho ta $\theta = 2\pi\varphi_+$ hoặc $\theta = 2\pi(1 - \varphi_-)$. Do $\gamma = \theta/2$ và $\sin^2(\pi - x) = \sin^2 x$, cả hai nhánh trị riêng đều đưa về cùng một công thức tính số nghiệm:</p>
 <p>$$M = N\sin^2\gamma = N\sin^2\!\left(\frac{\theta}{2}\right) = N\sin^2(\pi\varphi)$$</p>
+<hr/>
+<p>Thực ra, trong mạch Diffuser:</p>
+<p>$$
+D_{\text{circ}} = H^{\otimes n} X^{\otimes n} (C^{n-1}Z) X^{\otimes n} H^{\otimes n} = H^{\otimes n}(I - 2|0^n\rangle\langle 0^n|)H^{\otimes n} = I - 2|s\rangle\langle s| = -D
+$$</p>
+<p>Pha -1 sẽ rất là vô hại trong Grover thường, nhưng trong $C\text{-}G_{\text{circ}}^{2^k}$ sẽ là một vấn đề lớn, nếu bỏ qua dấu trừ này mà không xử lý, công thức tính M sẽ bị sai lệch thành:</p>
+<p>$$
+N\sin^2\!\left(\pi\left(\tilde{\varphi} + \frac{1}{2}\right)\right) = N\cos^2(\pi\tilde{\varphi}) = N - M
+$$</p>
+<p>Cách khác phục là áp thêm một cổng <code>Z</code> duy nhất lên qubit đếm có $k = 0$ trước khi vào $QFT^{\dagger}$.</p>
+<hr/>
+<p>Số lượng t bit nhị phân (hoặc số lần lặp lại) với xác suất thành công ít nhất $1 - \varepsilon$, và sai số $|\tilde{\varphi} - \varphi| \le 2^{-m}$ (tức $|\Delta\theta| = 2\pi|\tilde{\varphi} - \varphi| \le \frac{2\pi}{2^m}$) là:</p>
+<p>$$
+t = m + \left\lceil \log_2\!\left(2 + \frac{1}{2\varepsilon}\right) \right\rceil
+$$</p>
 </div>
 </div>
 </div>
