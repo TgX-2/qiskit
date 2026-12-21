@@ -1,21 +1,33 @@
 <div align="center">
-<h1>qiskit</h1>
-</div>
 
-## Giới thiệu 
+# qiskit 
 
 Mạch, thuật toán, kỹ thuật, tối ưu.
 
-<div>
-Xem bản web ở đây: <a style="text-decoration: none !important; border-bottom: none !important;" href="https://tgx-2.github.io/qiskit">web</a>.
-</div>
+[Xem trang web](https://tgx-2.github.io/qiskit) · [Notebook](./ipynp) · [Mã Python](./code)
 
+</div>
 
 ---
 
-## Nội dung chính
+## Giới thiệu
 
-Khuyến khích đọc theo lộ trình này để từ khó đến dễ, từ cái trước đến cái sau để cho đỡ bị hai cái đá nhau.
+Kho lưu trữ này là một hành trình học tính toán lượng tử theo mức độ tăng dần: từ qubit và phép đo cơ bản, đến thuật toán oracle, biên dịch mạch, ước lượng pha, mô phỏng lượng tử và thuật toán biến phân.
+
+Nội dung được triển khai dưới dạng notebook Jupyter để trực quan hóa kết quả và dưới dạng trang HTML để đọc trực tiếp trên trình duyệt.
+
+## Mục lục
+
+- [Nội dung học tập](#nội-dung-học-tập)
+- [Cài đặt](#cài-đặt)
+- [Chạy dự án](#chạy-dự-án)
+- [Cấu trúc thư mục](#cấu-trúc-thư-mục)
+- [Khắc phục sự cố](#khắc-phục-sự-cố)
+- [Đóng góp](#đóng-góp)
+
+## Nội dung học tập
+
+Các chủ đề được sắp xếp theo thứ tự đề xuất. Thứ tự trước giúp ích cho việc hiểu các chủ đề tiếp theo, nhưng không bắt buộc đọc theo từng mục.
 
 ### Nền tảng, Vướng víu & Giao thức cơ bản
 1. Chồng chập, Cổng cơ bản 1–2 qubit & Tạo số ngẫu nhiên lượng tử (QRNG) — Làm quen với mặt cầu Bloch, ma trận Unitary và quy tắc Born khi đo.
@@ -78,68 +90,142 @@ Khuyến khích đọc theo lộ trình này để từ khó đến dễ, từ c
 
 ## Cài đặt
 
-Hướng dẫn từng bước để chạy local.
+### Yêu cầu
 
-### 1. Yêu cầu hệ thống
+- Windows, Linux hoặc macOS
+- Python 3.12
+- [`uv`](https://docs.astral.sh/uv/) để quản lý môi trường và dependency
+- VS Code kèm extension **Python** và **Jupyter**, hoặc JupyterLab
 
-* **Python:** Phiên bản `3.10` – `3.12` (khuyên dùng)
-* **Trình quản lý gói:** `pip` phiên bản mới nhất
-* **IDE gợi ý:** VS Code (kèm extension *Python* và *Jupyter*) hoặc JupyterLab
+> Dự án yêu cầu Python 3.12. Không sử dụng Python 3.10 cho môi trường mới vì có thể không tương thích với các dependency hiện tại.
 
-### 2. Hướng dẫn cài đặt môi trường
+### Tạo môi trường
 
-Clone repo về máy:
+Trên Windows PowerShell:
 
-```bash
+```powershell
 git clone https://github.com/TgX-2/qiskit.git
 cd qiskit
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+uv python install 3.12
+uv sync --python 3.12
 ```
 
-Khởi tạo và kích hoạt `.venv`:
+Lệnh `uv sync` tạo môi trường `.venv`, sử dụng Python 3.12 và cài các dependency trong `pyproject.toml`.
 
-```bash
-python -m venv .venv
+Kiểm tra môi trường:
 
-# Linux/macOS
-source .venv/bin/activate
-
-# Windoes
-.venv\Scripts\activate
+```powershell
+uv run python --version
+uv run python -c "import qiskit; print(qiskit.__version__)"
 ```
 
-Cài đặt một số thư viện cần thiết:
+Kết quả mong đợi: Python `3.12.x` và Qiskit `2.6.3` trở lên.
 
-```bash
-pip install qiskit qiskit-aer qiskit-ibm-runtime matplotlib pylatexenc
+Nếu máy đã có môi trường `.venv` cũ, đóng VS Code và các notebook đang chạy, sau đó tạo lại môi trường:
+
+```powershell
+Remove-Item -Recurse -Force .venv
+uv sync --python 3.12
 ```
 
-### 3. Chạy thử
+> Chỉ chạy lệnh trên trong thư mục gốc của dự án.
 
-Nếu bạn thích xem như web thì:
+## Chạy dự án
 
-```bash
-index.html
+### Jupyter trong VS Code
+
+Đăng ký kernel:
+
+```powershell
+uv run python -m ipykernel install --user --name qiskit312 --display-name "Python 3.12 (qiskit)"
 ```
 
-Muốn xem trên Jupyter Lab:
+1. Mở một file trong thư mục `ipynp/`.
+2. Nhấn tên kernel ở góc trên bên phải của notebook.
+3. Chọn **Python 3.12 (qiskit)**.
+4. Chọn **Restart Kernel** và chạy lại từng cell.
 
-```bash
-jupyter notebook
+### JupyterLab
+
+```powershell
+uv run jupyter lab
+```
+
+Trong JupyterLab, mở notebook rồi chọn kernel **Python 3.12 (qiskit)**.
+
+### Trang web tĩnh
+
+Mở file `index.html` trực tiếp bằng trình duyệt.
+
+### Notebook kiểm tra
+
+```powershell
+uv run jupyter nbconvert --execute ipynp/test.ipynb --to notebook --inplace
+```
+
+## Cấu trúc thư mục
+
+```text
+.
+├── ipynp/         Notebook Jupyter theo từng chủ đề
+├── code/          Code Python
+├── site/          Phiên bản HTML của tài liệu
+├── pyproject.toml
+└── uv.lock
+```
+
+## Khắc phục sự cố
+
+### VS Code vẫn sử dụng Python 3.10
+
+Trong notebook, chọn **Kernel → Python 3.12 (qiskit)** rồi chọn **Restart Kernel**.
+
+### Lệnh `jupyter` không được nhận diện
+
+Không chạy Jupyter bằng Python toàn cục. Sử dụng:
+
+```powershell
+uv run jupyter --version
+```
+
+### Kernel hiển thị sai đường dẫn `.venv`
+
+1. Đóng notebook và VS Code.
+2. Tạo lại `.venv` bằng `uv sync --python 3.12`.
+3. Mở lại dự án.
+4. Chọn lại kernel `Python 3.12 (qiskit)`.
+
+### Lỗi khi import Qiskit
+
+```powershell
+uv run python -c "import sys, qiskit; print(sys.version); print(qiskit.__version__)"
+```
+
+Nếu kết quả không phải Python 3.12, đăng ký lại kernel:
+
+```powershell
+uv run python -m ipykernel install --user --name qiskit312 --display-name "Python 3.12 (qiskit)" --force
 ```
 
 ---
 
 ## Đóng góp
 
-Mọi lỗi sai trong file đều là do tôi cố ý ;) 
+Mọi đóng góp giúp cải thiện nội dung, notebook, ví dụ hoặc tài liệu đều được hoan nghênh.
 
-Nếu bạn phát hiện ra, hãy pullrequest:
-
-1. Fork dự án này.
-2. Tạo nhánh mới (`git checkout -b wrong/new`).
-3. Commit thay đổi (`git commit -m 'toi phat hien thay loi sai nay'`).
-4. Push lên nhánh (`git push origin wrong/new`).
-5. Mở Pull Request.
+1. Fork repository.
+2. Tạo nhánh thay đổi:
+   ```bash
+   git checkout -b docs/cap-nhat-noi-dung
+   ```
+3. Commit thay đổi:
+   ```bash
+   git add .
+   git commit -m "docs: cải thiện hướng dẫn cài đặt"
+   ```
+4. Push nhánh lên repository fork.
+5. Mở Pull Request mô tả rõ phạm vi thay đổi.
 
 ---
 
