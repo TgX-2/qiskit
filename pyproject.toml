@@ -11,3 +11,6 @@ dependencies = [
     "qiskit-aer>=0.18.4",
     "qiskit-ibm-runtime>=0.52.1",
 ]
+
+[tool.setuptools]
+py-modules = []
