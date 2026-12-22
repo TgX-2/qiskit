@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Catalog of notebooks and HTML pages for quantum circuits.">
-  <title>Quantum Circuit Archive</title>
+  <meta name="description" content="Catalog of notebooks and HTML pages for Hamiltonian simulation and quantum algorithms.">
+  <title>Qiskit — Quantum Algorithm Archive</title>
   <style>
     :root {
       color-scheme: light;
@@ -90,52 +90,54 @@
   </header>
 
   <main class="page">
-    <!-- <section class="category">
-      <h1>0. Stage 1: Foundations, Entanglement &amp; Basic Protocols</h1>
-      <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
-        <tr><td class="circuit-name">Superposition, Basic 1–2 Qubit Gates &amp; Quantum Random Number Generation (QRNG)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">An introduction to the Bloch sphere, unitary matrices, and the Born rule for measurement.</td></tr>
-        <tr><td class="circuit-name">Multi-Qubit Entangled States (Bell, GHZ, and W States)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Create quantum correlations using the H and CX gates.</td></tr>
-        <tr><td class="circuit-name">Phase Kickback</td><td><div class="files"><a class="file-link" href="site/phase-kickback.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/phase-kickback.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">The core mechanism that transfers an eigenvalue from the target register to the phase of the control qubit.</td></tr>
-        <tr><td class="circuit-name">Dynamic Circuits &amp; Mid-Circuit Measurement</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Read classical bits mid-circuit and branch using <code>if_test</code>.</td></tr>
-        <tr><td class="circuit-name">Quantum Teleportation &amp; Superdense Coding</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Combine Bell pairs (#2) and mid-circuit measurement (#4) to transmit information.</td></tr>
-        <tr><td class="circuit-name">CHSH Game (Testing the Bell Inequality)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Use a Bell pair (#2) and RY rotations to exceed the classical probability limit of 75%.</td></tr>
-        <tr><td class="circuit-name">Quantum Key Distribution (BB84 &amp; E91)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Apply measurements in two non-orthogonal bases (Z, X) and the no-cloning theorem to secure communication.</td></tr>
-      </tbody></table>
-    </section> -->
+    <section class="category">
+      <h1>Study Priority Legend</h1>
+      <p class="category-description"><strong>[Study carefully]</strong>: Core topic requiring a deep understanding of the mathematics and Qiskit implementation.<br>
+      <strong>[Read carefully]</strong>: Essential foundational material.<br>
+      <strong>[Intermediate]</strong>: Useful supporting knowledge.<br>
+      <strong>[Optional]</strong>: Peripheral topic for the Hamiltonian simulation focus; read briefly or defer.</p>
+    </section>
 
     <section class="category">
-      <h1>1. Advanced Quantum Physics Simulation &amp; Linear Algebra</h1>
-      <p class="category-description">Core problems for quantum physics, quantum chemistry, and linear algebra on fault-tolerant quantum computers.</p>
+      <h1>1. Advanced Quantum Physics Simulation &amp; Linear Algebra (Hamiltonian Simulation &amp; QSVT)</h1>
+      <p class="category-description">Core problems for quantum physics, quantum chemistry, and matrix analysis on fault-tolerant quantum computers.</p>
       <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
-        <tr><td class="circuit-name">Quantum Singular Value Transformation (QSVT) &amp; Quantum Signal Processing (QSP) (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">SVD, Chebyshev polynomials, block encoding, qubitization, Phase Kickback.</td></tr>
-        <tr><td class="circuit-name">Quantum Walk (Szegedy) &amp; Qubitization / Block-Encoding (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">LCU, tensor products, orthogonal projections, QPE.</td></tr>
-        <tr><td class="circuit-name">HHL (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">QPE, Hamiltonian simulation, controlled rotations, uncomputation, post-selection.</td></tr>
-        <tr><td class="circuit-name">Linear Combination of Unitaries (LCU) (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Multi-controlled gates, Pauli decompositions, post-selection.</td></tr>
-        <tr><td class="circuit-name">Lie–Trotter–Suzuki &amp; qDRIFT (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Matrix exponentials, commutators, Pauli strings.</td></tr>
+        <tr><td class="circuit-name">Quantum Singular Value Transformation (QSVT) &amp; Quantum Signal Processing (QSP) — [Study carefully]<div class="category-description">A unified framework for applying polynomial P(A) to the singular values of a non-unitary matrix through alternating projections and 1-qubit rotations; includes Grover, QPE, and HHL.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">SVD, Chebyshev polynomials, block encoding, qubitization, phase kickback.</td></tr>
+        <tr><td class="circuit-name">Quantum Walk (Szegedy) &amp; Qubitization / Block-Encoding — [Study carefully]<div class="category-description">Embed a non-unitary matrix A into a larger unitary matrix using ancillas, then use a quantum walk operator to simulate e<sup>-iHt</sup>.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">LCU, tensor-product Hilbert spaces, orthogonal projections, QPE.</td></tr>
+        <tr><td class="circuit-name">HHL Algorithm — [Intermediate]<div class="category-description">Solve Ax=b by encoding b in amplitudes, using QPE to extract eigenvalues, performing controlled rotations to invert them, and applying QPE† to uncompute.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">QPE, Hamiltonian simulation e<sup>iAt</sup>, controlled rotations, uncomputation, post-selection.</td></tr>
+        <tr><td class="circuit-name">Composite / Hybrid Simulation (qFLO / qFlow) — [Study carefully]<div class="category-description">Split H into term groups and apply the most suitable method: Trotter for large terms, qDRIFT for small-weight tails, or Trotter/MPF/LCU combinations.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Lie–Trotter–Suzuki, qDRIFT, MPF, LCU.</td></tr>
+        <tr><td class="circuit-name">Time-Dependent Systems (Dyson Series, Magnus Expansion &amp; Interaction Picture) — [Intermediate]<div class="category-description">Simulate evolution with H(t), or accelerate it when H=A+B and ||A|| ≫ ||B||.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Matrix calculus, Lie–Trotter–Suzuki, LCU.</td></tr>
+        <tr><td class="circuit-name">Fixed-Depth Decomposition (CSD &amp; Cartan / KAK) — [Intermediate]<div class="category-description">Compile simulation circuits whose depth does not grow with time t for systems with a closed Lie algebra.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Closed Lie algebras, unitary matrix decomposition.</td></tr>
+        <tr><td class="circuit-name">Multi-Product Formulas (MPF) — [Study carefully]<div class="category-description">Combine Trotter formulas of different orders or step counts to cancel low-order errors. Distinguish LCU-based MPF for FTQC from classical extrapolation for NISQ.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">High-order Trotter–Suzuki, LCU.</td></tr>
+        <tr><td class="circuit-name">Linear Combination of Unitaries (LCU) &amp; Truncated Taylor Series — [Study carefully]<div class="category-description">Implement H as a sum of unitaries using PREPARE to encode weights and SELECT to apply controlled U<sub>l</sub> operations.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Multi-controlled gates, Pauli decomposition, post-selection.</td></tr>
+        <tr><td class="circuit-name">Lie–Trotter–Suzuki Time Evolution — [Study carefully]<div class="category-description">Approximate e<sup>-iHt</sup> deterministically by splitting time into r steps when H contains noncommuting terms.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Matrix exponentials, commutators [A,B], Pauli strings, PauliEvolutionGate.</td></tr>
+        <tr><td class="circuit-name">qDRIFT &amp; qSWIFT (Randomized Simulation) — [Study carefully]<div class="category-description">Sample H<sub>j</sub> according to l1 weights. This is especially useful for Hamiltonians with many small terms; qSWIFT provides a higher-order extension.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Lie–Trotter–Suzuki, discrete probability distributions.</td></tr>
       </tbody></table>
     </section>
 
     <section class="category">
       <h1>2. Quantum Error Correction &amp; Mitigation</h1>
-      <p class="category-description">Techniques that protect quantum information from decoherence and physical gate errors.</p>
+      <p class="category-description">Techniques for protecting quantum information from decoherence and physical gate errors.</p>
       <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
-        <tr><td class="circuit-name">Surface Code &amp; Topological Codes (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Stabilizer formalism, 2D graphs, syndrome measurement.</td></tr>
-        <tr><td class="circuit-name">Steane Code &amp; Transversal Gates (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Classical linear codes, stabilizer formalism, three-qubit code.</td></tr>
-        <tr><td class="circuit-name">Shor 9-qubit Code (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">GHZ states, Hadamard basis change, three-qubit code.</td></tr>
-        <tr><td class="circuit-name">Syndrome Measurement &amp; 3-qubit Code (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">GHZ states, CX, CCX, projective measurement.</td></tr>
-        <tr><td class="circuit-name">Error Mitigation: ZNE, PEC, Readout Mitigation (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Noise models, transpilation, fake backends.</td></tr>
+        <tr><td class="circuit-name">Surface Code &amp; Topological Codes — [Optional]<div class="category-description">Encode logical qubits on a 2D lattice and detect errors using stabilizer measurements.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Pauli groups, stabilizer formalism, 2D graphs, syndrome measurement.</td></tr>
+        <tr><td class="circuit-name">Steane 7-Qubit CSS Code &amp; Transversal Gates — [Optional]<div class="category-description">Construct a quantum error-correcting code from a classical Hamming code and support transversal logical gates.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Classical linear codes, stabilizer formalism, 3-qubit code.</td></tr>
+        <tr><td class="circuit-name">Gottesman–Knill Theorem &amp; Magic-State Distillation — [Optional]<div class="category-description">Understand why Clifford circuits are classically simulable and how magic states enable T gates for fault-tolerant resource estimation.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Clifford groups, T gates, T-count and T-depth.</td></tr>
+        <tr><td class="circuit-name">Shor 9-Qubit Code — [Optional]<div class="category-description">Correct simultaneous bit-flip X and phase-flip Z errors using a nested encoding.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">GHZ states, H X H = Z, 3-qubit repetition code.</td></tr>
+        <tr><td class="circuit-name">Syndrome Measurement &amp; 3-Qubit Code — [Intermediate]<div class="category-description">Use ancillas and CX gates to measure parity and locate errors without directly measuring the protected state.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">GHZ states, CX, CCX, syndrome measurement.</td></tr>
+        <tr><td class="circuit-name">Error Budgeting — [Study carefully]<div class="category-description">Find the optimal Trotter step count r*: increasing r reduces discretization error but increases CX depth and hardware noise.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Transpilation, FakeBackend, Lie–Trotter–Suzuki.</td></tr>
+        <tr><td class="circuit-name">Quantum Error Mitigation — [Study carefully]<div class="category-description">Apply ZNE, readout mitigation, Pauli twirling, and dynamical decoupling to reduce the observable effects of noise.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Noise models, transpilation, Fake Backend benchmarks.</td></tr>
       </tbody></table>
     </section>
-
     <section class="category">
       <h1>3. Variational Algorithms &amp; Quantum Machine Learning</h1>
-      <p class="category-description">Hybrid quantum–classical algorithms for NISQ hardware.</p>
+      <p class="category-description">Hybrid quantum–classical algorithms for NISQ hardware using shallow parameterized circuits.</p>
       <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
-        <tr><td class="circuit-name">Quantum Neural Networks &amp; Quantum Kernel (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Parameter-shift rule, SWAP/Hadamard tests, classical optimization.</td></tr>
-        <tr><td class="circuit-name">Variational Quantum Simulation (VQS) (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">VQE, matrix calculus, partial derivatives of quantum states.</td></tr>
-        <tr><td class="circuit-name">QAOA (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">QUBO/Ising models, VQE, RZZ and RX gates.</td></tr>
-        <tr><td class="circuit-name">VQE (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Pauli expectation values, ansatzes, parameter-shift rule, COBYLA/gradient descent.</td></tr>
-        <tr><td class="circuit-name">Ansatz &amp; Parameter-Shift Rule (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">RX, RY, RZ, Pauli exponentials, &lt;Z&gt; expectation values.</td></tr>
+        <tr><td class="circuit-name">QNN, Quantum Kernel &amp; Barren Plateaus — [Optional]<div class="category-description">Encode classical data in Hilbert space and train parameterized circuits like neural networks.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Parameter-shift rule, SWAP test, Hadamard test.</td></tr>
+        <tr><td class="circuit-name">Variational Quantum Simulation (VQS / McLachlan &amp; TDVQA) — [Intermediate]<div class="category-description">Map the Schrödinger equation to differential equations that update the rotation parameters of a shallow circuit.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">VQE, matrix calculus, partial derivatives of quantum states.</td></tr>
+        <tr><td class="circuit-name">QITE &amp; QLanczos — [Study carefully]<div class="category-description">Find ground states using e<sup>-βH</sup> on NISQ hardware while avoiding difficult VQE gradient optimization.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Matrix exponentials e<sup>-βH</sup>, linear algebra.</td></tr>
+        <tr><td class="circuit-name">QAOA — [Optional]<div class="category-description">Alternate e<sup>-iγHC</sup> and e<sup>-iβHM</sup> layers for combinatorial optimization and quantum annealing.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">QUBO / Ising models, VQE, R<sub>ZZ</sub>, R<sub>X</sub>.</td></tr>
+        <tr><td class="circuit-name">VQE — [Intermediate]<div class="category-description">Find the lowest eigenvalue of H using the Rayleigh–Ritz variational principle.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Pauli expectation values, ansatz design, parameter-shift rule.</td></tr>
+        <tr><td class="circuit-name">Ansatz Design &amp; Parameter-Shift Rule — [Intermediate]<div class="category-description">Build RY/RZ/CX circuits and compute exact derivatives by shifting rotation angles by ±π/2.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">RX, RY, RZ, Pauli exponentials, &lt;Z&gt; expectation values.</td></tr>
       </tbody></table>
     </section>
 
@@ -143,35 +145,12 @@
       <h1>4. Fourier Transforms &amp; Phase Estimation</h1>
       <p class="category-description">Algorithms that exploit periodicity and phase interference in the frequency domain.</p>
       <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
-        <tr><td class="circuit-name">Shor Algorithm (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">QPE, modular arithmetic, modular exponentiation, continued fractions.</td></tr>
-        
-        <tr><td class="circuit-name">Quantum Counting</td><td><div class="files">
-          <a class="file-link" href="site/quantum-counting.html">Site <span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/quantum-counting.ipynb">Jupyter <span class="file-type">.html</span></a></div></td>
-          <td class="prerequisites">QPE, iQPE, Grover's Search.</td></tr>
-        
-        <tr><td class="circuit-name">Iterative QPE</td><td><div class="files">
-          <a class="file-link" href="site/iterative-quantum-phase-estimation.html">Site <span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/iterative-quantum-phase-estimation.ipynb">Jupyter <span class="file-type">.html</span></a></div></td>
-          <td class="prerequisites">QPE, Hadamard Test.</td></tr>
-        
-        
-        <tr><td class="circuit-name">Quantum Phase Estimation</td><td><div class="files">
-          <a class="file-link" href="site/quantum-phase-estimation.html">Site <span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/quantum-phase-estimation.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
-          <td class="prerequisites">QFT, inverse QFT, Phase Kickback, eigenvalues and eigenvectors.</td></tr>
-        
-        
-        <tr><td class="circuit-name">Draper Quantum Adder</td><td><div class="files">
-          <a class="file-link" href="site/drapper-quantum-adder.html">Site<span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/drapper-quantum-adder.ipynb">Jupyter<span class="file-type">.ipynb</span></a></div></td>
-          <td class="prerequisites">QFT, controlled-phase gates.</td></tr>
-        
-        
-        <tr><td class="circuit-name">Quantum Fourier Transform</td><td><div class="files">
-          <a class="file-link" href="site/quantum-fourier-transform.html">Site<span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/quantum-fourier-transform.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
-          <td class="prerequisites">Fourier Transform, H, CP, SWAP.</td></tr>
+        <tr><td class="circuit-name">Shor's Algorithm — [Intermediate]<div class="category-description">Reduce integer factoring to finding the period r of a<sup>x</sup> mod N using QPE and continued fractions.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">QPE, modular arithmetic, continued fractions.</td></tr>
+        <tr><td class="circuit-name">Quantum Counting — [Optional]<div class="category-description">Use the Grover iterate G as the unitary U in QPE to estimate the number of solutions M.</div></td><td><div class="files"><a class="file-link" href="site/quantum-counting.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/quantum-counting.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">QPE, iQPE, Grover's algorithm.</td></tr>
+        <tr><td class="circuit-name">Iterative QPE — [Study carefully]<div class="category-description">Save counting qubits by using one qubit and classically feeding back RZ rotations for successive phase bits.</div></td><td><div class="files"><a class="file-link" href="site/iterative-quantum-phase-estimation.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/iterative-quantum-phase-estimation.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Standard QPE, dynamic circuits, if_test.</td></tr>
+        <tr><td class="circuit-name">Quantum Phase Estimation — [Study carefully]<div class="category-description">Estimate θ for an eigenvalue e<sup>2πiθ</sup> using controlled-U powers and inverse QFT.</div></td><td><div class="files"><a class="file-link" href="site/quantum-phase-estimation.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/quantum-phase-estimation.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">QFT, inverse QFT, phase kickback, eigenvalues.</td></tr>
+        <tr><td class="circuit-name">Draper Quantum Adder — [Optional]<div class="category-description">Add integers in the phase domain using QFT and controlled-phase gates.</div></td><td><div class="files"><a class="file-link" href="site/drapper-quantum-adder.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/drapper-quantum-adder.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">QFT, CP gates.</td></tr>
+        <tr><td class="circuit-name">Quantum Fourier Transform &amp; Approximate QFT — [Read carefully]<div class="category-description">Transform the computational basis into the Fourier basis using H, CP, and SWAP gates.</div></td><td><div class="files"><a class="file-link" href="site/quantum-fourier-transform.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/quantum-fourier-transform.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">DFT, little-endian ordering in Qiskit.</td></tr>
       </tbody></table>
     </section>
 
@@ -179,94 +158,41 @@
       <h1>5. Amplitude Amplification &amp; Quantum Walks</h1>
       <p class="category-description">Algorithms that provide quadratic speedups for search and Monte Carlo sampling.</p>
       <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
-        <tr><td class="circuit-name">Quantum Walk</td><td><div class="files">
-          <a class="file-link" href="site/quantum-walk.html">Site<span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/quantum-walk.ipynb">Jupyter<span class="file-type">.ipynb</span></a></div></td>
-          <td class="prerequisites">fucking hard.</td></tr>
-        
-        
-        <tr><td class="circuit-name">Quantum Amplitude Estimation (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Amplitude amplification, QPE.</td></tr>
-        
-        <tr><td class="circuit-name">Space Dilution</td><td><div class="files">
-          <a class="file-link" href="site/space-dilution.html">Site<span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/space-dilution.ipynb">Jupyter<span class="file-type">.ipynb</span></a></div></td>
-          <td class="prerequisites">Amplitude amplification, Grover, Optimization for AA.</td></tr>
-        
-        <tr><td class="circuit-name">Generalized Amplitude Amplification</td><td><div class="files">
-          <a class="file-link" href="site/generalized-amplitude-amplification.html">Site<span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/generalized-amplitude-amplification.ipynb">Jupyter<span class="file-type">.ipynb</span></a></div></td>
-          <td class="prerequisites">Grover algorithm.</td></tr>
-        
-        <tr><td class="circuit-name">Grover's Search</td><td><div class="files">
-          <a class="file-link" href="site/grover-search.html">Site<span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/grover-search.ipynb">Jupyter<span class="file-type">.ipynb</span></a>
-        </div></td><td class="prerequisites">Phase Kickback, MCZ/CCX.</td></tr>
-      
+        <tr><td class="circuit-name">Quantum Walks — [Optional]<div class="category-description">Propagate on a graph using coin and position registers. Szegedy walks support qubitization.</div></td><td><div class="files"><a class="file-link" href="site/quantum-walk.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/quantum-walk.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Graph theory, multipartite Hilbert spaces, diffuser.</td></tr>
+        <tr><td class="circuit-name">Quantum Amplitude Estimation — [Optional]<div class="category-description">Estimate probability a = sin²θ with O(1/M) error using QPE or MLQAE.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Amplitude amplification, QPE.</td></tr>
+        <tr><td class="circuit-name">Fixed-Point Quantum Search — [Intermediate]<div class="category-description">Remove over-rotation without knowing M using generalized phase-angle sequences; Yoder–Low–Chuang bridges directly to QSP.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Amplitude amplification, Chebyshev polynomials.</td></tr>
+        <tr><td class="circuit-name">Generalized Amplitude Amplification — [Intermediate]<div class="category-description">Extend Grover to any A operation using Q = -A S0 A† Sχ.</div></td><td><div class="files"><a class="file-link" href="site/generalized-amplitude-amplification.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/generalized-amplitude-amplification.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Grover's algorithm, Householder reflections.</td></tr>
+        <tr><td class="circuit-name">Grover's Search — [Intermediate]<div class="category-description">Find w satisfying f(w)=1 among N=2ⁿ elements in approximately π/4√N iterations.</div></td><td><div class="files"><a class="file-link" href="site/grover-search.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/grover-search.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Phase kickback, MCZ/CCX, 2D geometry.</td></tr>
       </tbody></table>
     </section>
 
     <section class="category">
       <h1>6. Oracle / Black-Box Algorithms</h1>
-      <p class="category-description">Foundational algorithms demonstrating quantum–classical query complexity separations.</p>
+      <p class="category-description">Foundational algorithms demonstrating quantum–classical query-complexity separations.</p>
       <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
-        
-        <tr><td class="circuit-name">Simon Algorithm</td><td><div class="files">
-          <a class="file-link" href="site/simon.html">Site <span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/simon.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
-          <td class="prerequisites">Modulo-2 inner products, H^n, Gaussian elimination over F₂.</td></tr>
-        
-        <tr><td class="circuit-name">Bernstein–Vazirani Algorithm</td><td><div class="files">
-          <a class="file-link" href="site/bernstein-vazirani.html">Site <span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/bernstein-vazirani.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
-          <td class="prerequisites">Deutsch–Jozsa algorithm, Phase Kickback, H^n.</td></tr>
-        
-        <tr><td class="circuit-name">Deutsch–Jozsa Algorithm</td><td><div class="files">
-          <a class="file-link" href="site/deutsch-jozsa.html">Site <span class="file-type">.html</span></a>
-          <a class="file-link" href="code/deutsch-jozsa.py">Code <span class="file-type">.py</span></a>
-          <a class="file-link" href="ipynp/deutsch-jozsa.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
-          <td class="prerequisites">Deutsch algorithm, Phase Kickback.</td></tr>
-        
-        <tr><td class="circuit-name">Deutsch Algorithm</td><td><div class="files">
-          <a class="file-link" href="site/deutsch.html">Site<span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/deutsch.ipynb">Jupyter<span class="file-type">.ipynb</span></a></div></td>
-          <td class="prerequisites">Phase Kickback.</td></tr>
+        <tr><td class="circuit-name">Simon Algorithm — [Intermediate]<div class="category-description">Find the hidden period s of f(x)=f(x⊕s) in O(n) queries.</div></td><td><div class="files"><a class="file-link" href="site/simon.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/simon.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Modulo-2 inner products, H<sup>⊗n</sup>, Gaussian elimination over F₂.</td></tr>
+        <tr><td class="circuit-name">Bernstein–Vazirani Algorithm — [Optional]<div class="category-description">Recover a hidden bit string s for f(x)=s·x mod 2 with one query.</div></td><td><div class="files"><a class="file-link" href="site/bernstein-vazirani.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/bernstein-vazirani.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Deutsch–Jozsa, phase kickback.</td></tr>
+        <tr><td class="circuit-name">Deutsch–Jozsa Algorithm — [Optional]<div class="category-description">Determine whether a black-box function is constant or balanced with one query.</div></td><td><div class="files"><a class="file-link" href="site/deutsch-jozsa.html">Site <span class="file-type">.html</span></a><a class="file-link" href="code/deutsch-jozsa.py">Code <span class="file-type">.py</span></a><a class="file-link" href="ipynp/deutsch-jozsa.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Deutsch algorithm, phase kickback.</td></tr>
+        <tr><td class="circuit-name">Deutsch Algorithm — [Optional]<div class="category-description">Determine whether f(0) and f(1) are equal or different with one 1-bit function call.</div></td><td><div class="files"><a class="file-link" href="site/deutsch.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/deutsch.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">|+⟩ and |-⟩ states, phase kickback.</td></tr>
       </tbody></table>
     </section>
 
     <section class="category">
-      <h1>7. Circuit Design &amp; Hardware Transpilation</h1>
+      <h1>7. Circuit Techniques &amp; Hardware Transpilation</h1>
       <p class="category-description">Building blocks and tools for assembling, optimizing, and testing quantum circuits.</p>
       <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
-        <tr><td class="circuit-name">General Unitary Decomposition</td><td><div class="files">
-          <a class="file-link" href="site/general-uniraty-decomposition.html">Site<span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/general-uniraty-decomposition.ipynb">Jupyter<span class="file-type">.ipynb</span></a></div></td>
-          <td class="prerequisites"></td></tr>
-        
-        <tr><td class="circuit-name">Reversible Computing &amp; Uncomputation</td><td><div class="files">
-          <a class="file-link" href="site/reversible-computing-and-uncomputation.html">Site<span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/reversible-computing-and-uncomputation.ipynb">Jupyter<span class="file-type">.ipynb<div class="ipynb"></div></span></a></div></td>
-          <td class="prerequisites">Unitary matrices, CX, CCX, binary logic.</td></tr>
-        
-        
-        <tr><td class="circuit-name">Dynamic Circuits (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Partial measurement, classical registers, feed-forward control.</td></tr>
-        
-        <tr><td class="circuit-name">Transpilation &amp; Benchmark A/B</td><td><div class="files">
-          <a class="file-link" href="site/benchmark-a-b.html">Site <span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/benchmark-a-b.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
-          <td class="prerequisites">Basis gates, circuit depth, state fidelity.</td></tr>
-        
-        
-        <tr><td class="circuit-name">SWAP Test &amp; Hadamard Test</td><td><div class="files">
-          <a class="file-link" href="site/hadamard-test-and-swap-test.html">Site<span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/hadamard-test-and-swap-test.ipynb">Jupyter<span class="file-type">.ipynb</span></a></div>
-          </td><td class="prerequisites">CSWAP, controlled U, measurement probabilities.</td></tr>
-        
-        
-        <tr><td class="circuit-name">Phase Kickback</td><td><div class="files">
-          <a class="file-link" href="site/phase-kickback.html">Site <span class="file-type">.html</span></a>
-          <a class="file-link" href="ipynp/phase-kickback.ipynb">Jupyter <span class="file-type">.ipynb</span></a>
-        </div></td><td class="prerequisites">Tensor products, CX/CZ/CP, relative phase.</td></tr>
-
+        <tr><td class="circuit-name">Fermion-to-Qubit Mappings — [Study carefully]<div class="category-description">Map fermionic creation and annihilation operators to Pauli strings using Jordan–Wigner, parity, or Bravyi–Kitaev mappings.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Fermionic operators, Pauli strings.</td></tr>
+        <tr><td class="circuit-name">Boson-to-Qubit Encodings — [Intermediate]<div class="category-description">Truncate the Fock space and encode bosonic modes using unary, binary, or Gray-code representations.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Fock-space truncation, ladder operators.</td></tr>
+        <tr><td class="circuit-name">Pauli Synthesis &amp; Ordering — [Study carefully]<div class="category-description">Construct e<sup>-iθP</sup> and order Pauli terms to reduce neighboring CX pairs in Trotter circuits.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Pauli commutators, Pauli exponentials.</td></tr>
+        <tr><td class="circuit-name">Quantum State Preparation — [Study carefully]<div class="category-description">Understand the gate cost of constructing V<sub>ψ</sub> to prepare |ψ⟩ from |0⟩ using isometry, adiabatic, or QET/QSVT methods.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Multi-controlled gates, adiabatic principles.</td></tr>
+        <tr><td class="circuit-name">General Unitary Decomposition — [Study carefully]<div class="category-description">Apply ZYZ, Barenco, and Toffoli decompositions to express arbitrary unitaries and controlled operations.</div></td><td><div class="files"><a class="file-link" href="site/general-uniraty-decomposition.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/general-uniraty-decomposition.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">2×2 matrices, Euler angles, universal gate sets.</td></tr>
+        <tr><td class="circuit-name">Reversible Computing &amp; Uncomputation — [Read carefully]<div class="category-description">Build reversible arithmetic circuits and reset ancilla qubits to |0⟩.</div></td><td><div class="files"><a class="file-link" href="site/reversible-computing-and-uncomputation.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/reversible-computing-and-uncomputation.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Unitary U†U=I, CX, CCX.</td></tr>
+        <tr><td class="circuit-name">Dynamic Circuits &amp; Mid-Circuit Measurement — [Intermediate]<div class="category-description">Measure selected qubits mid-circuit and branch subsequent gates using if_test.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Partial measurement, ClassicalRegister.</td></tr>
+        <tr><td class="circuit-name">Transpilation &amp; Benchmark A/B — [Study carefully]<div class="category-description">Map logical circuits to chip topology, optimize depth, and measure fidelity on FakeBackendV2.</div></td><td><div class="files"><a class="file-link" href="site/benchmark-a-b.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/benchmark-a-b.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Basis gates, circuit depth, state_fidelity.</td></tr>
+        <tr><td class="circuit-name">Pauli Grouping &amp; Classical Shadows — [Study carefully]<div class="category-description">Group commuting Pauli terms and use randomized measurements to reduce the number of circuits needed for &lt;H&gt;.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Pauli commutators, randomized measurements.</td></tr>
+        <tr><td class="circuit-name">Loschmidt Echo, Green's Functions &amp; OTOC — [Study carefully]<div class="category-description">Extend the Hadamard test to measure dynamical observables for physical-simulation benchmarks.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Hadamard test, e<sup>-iHt</sup> evolution.</td></tr>
+        <tr><td class="circuit-name">SWAP Test &amp; Hadamard Test — [Study carefully]<div class="category-description">Use one ancilla to estimate |⟨ψ|φ⟩|² or &lt;ψ|U|ψ&gt;.</div></td><td><div class="files"><a class="file-link" href="site/hadamard-test-and-swap-test.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/hadamard-test-and-swap-test.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">CSWAP, controlled U, measurement probabilities.</td></tr>
+        <tr><td class="circuit-name">Phase Kickback — [Read carefully]<div class="category-description">Transfer an eigenvalue e<sup>2πiθ</sup> from the target register into the relative phase of a control qubit.</div></td><td><div class="files"><a class="file-link" href="site/phase-kickback.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/phase-kickback.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Tensor products, controlled gates.</td></tr>
       </tbody></table>
     </section>
 
@@ -274,11 +200,25 @@
       <h1>8. Quantum Information Protocols &amp; Foundations</h1>
       <p class="category-description">An introduction to Hilbert spaces, entanglement, and measurement.</p>
       <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
-        <tr><td class="circuit-name">BB84 &amp; E91 (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Z/X bases, no-cloning theorem.</td></tr>
-        <tr><td class="circuit-name">CHSH &amp; Bell Inequality (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Bell |Phi+&gt;, RY, two-qubit correlations.</td></tr>
-        <tr><td class="circuit-name">Quantum Teleportation &amp; Superdense Coding (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Bell states, Bell-basis measurement, classical communication.</td></tr>
-        <tr><td class="circuit-name">Bell, GHZ &amp; W States (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">H, CX, RY, tensor products, partial trace.</td></tr>
-        <tr><td class="circuit-name">Superposition, Basic Gates &amp; QRNG (not yet)</td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Complex numbers, C², unitary matrices, Born rule.</td></tr>
+        <tr><td class="circuit-name">BB84 &amp; E91 — [Optional]<div class="category-description">Exchange cryptographic keys using no-cloning and Z/X measurement bases.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Z/X bases, no-cloning theorem.</td></tr>
+        <tr><td class="circuit-name">CHSH &amp; Bell Inequality — [Optional]<div class="category-description">Exceed the classical 75% limit using Bell pairs and RY rotations.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">|Φ+⟩ Bell state, RY, correlations.</td></tr>
+        <tr><td class="circuit-name">Quantum Teleportation &amp; Superdense Coding — [Optional]<div class="category-description">Transmit quantum or classical information using Bell states and classical communication.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Bell states, Bell-basis measurement, mid-circuit measurement.</td></tr>
+        <tr><td class="circuit-name">Bell, GHZ &amp; W States — [Read carefully]<div class="category-description">Create and distinguish Bell, GHZ, and W entangled states.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">H, CX, RY, tensor products.</td></tr>
+        <tr><td class="circuit-name">Superposition, Basic Gates &amp; QRNG — [Read carefully]<div class="category-description">Represent qubits on the Bloch sphere and apply Pauli, phase, H, and random-number gates.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Complex numbers, C², unitary matrices, Born rule.</td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="category">
+      <h1>Standard Hamiltonian Simulation Benchmark Appendix</h1>
+      <p class="category-description">Benchmark models ordered from introductory to advanced.</p>
+      <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
+        <tr><td class="circuit-name">Single Spin in a Magnetic Field — [Read carefully]<div class="category-description">Use the analytic solution to validate QPE and basic simulation circuits.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">2×2 matrices, Pauli matrices, analytic solutions.</td></tr>
+        <tr><td class="circuit-name">Jaynes–Cummings Model — [Study carefully]<div class="category-description">Practice boson-to-qubit encoding with a two-level atom and optical cavity.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Ladder operators, Fock space.</td></tr>
+        <tr><td class="circuit-name">Transverse-Field Ising Model — [Study carefully]<div class="category-description">Benchmark Trotter, MPF, and error budgeting on a FakeBackend.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Trotter, MPF, FakeBackend.</td></tr>
+        <tr><td class="circuit-name">Heisenberg XXX / XXZ / XYZ — [Study carefully]<div class="category-description">Practice Pauli ordering on models with many noncommuting terms.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Commutators, Pauli strings.</td></tr>
+        <tr><td class="circuit-name">Fermi–Hubbard 1D or 2×2 — [Intermediate]<div class="category-description">Practice Jordan–Wigner and Bravyi–Kitaev mappings.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Fermion-to-qubit mappings, Pauli strings.</td></tr>
+        <tr><td class="circuit-name">H₂ Molecule in Minimal Basis — [Intermediate]<div class="category-description">Connect Hamiltonian simulation with quantum chemistry, VQE, and QITE.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Pauli Hamiltonians, VQE, matrix exponentials.</td></tr>
+        <tr><td class="circuit-name">Small SYK Model — [Study carefully]<div class="category-description">Stress-test Trotter, qDRIFT, LCU, and composite simulation approaches with many nonlocal terms.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">qDRIFT, LCU, many-term Hamiltonians.</td></tr>
       </tbody></table>
     </section>
   </main>

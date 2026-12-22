@@ -17,62 +17,64 @@ Xem bản web ở đây: <a style="text-decoration: none !important; border-bott
 
 Khuyến khích đọc theo lộ trình này để từ khó đến dễ, từ cái trước đến cái sau để cho đỡ bị hai cái đá nhau.
 
-### Nền tảng, Vướng víu & Giao thức cơ bản
-1. Chồng chập, Cổng cơ bản 1–2 qubit & Tạo số ngẫu nhiên lượng tử (QRNG) — Làm quen với mặt cầu Bloch, ma trận Unitary và quy tắc Born khi đo.
-2. Trạng thái vướng víu đa qubit (Bell States, GHZ State, W State) — Tạo tương quan lượng tử bằng cặp cổng H và CX.
-3. Phase Kickback (Dội pha ngược) — Cơ chế cốt lõi đẩy trị riêng từ thanh ghi mục tiêu ngược lên pha của qubit điều khiển.
-4. Mạch động & Phép đo giữa mạch (Dynamic Circuits & Mid-Circuit Measurement) — Đọc bit cổ điển ngay giữa mạch và rẽ nhánh bằng if_test.
-5. Viễn tải lượng tử (Quantum Teleportation) & Mã hóa siêu đặc (Superdense Coding) — Kết hợp cặp rối Bell (#2) và phép đo giữa mạch (#4) để truyền thông tin.
-6. Trò chơi lượng tử CHSH (Kiểm chứng bất đẳng thức Bell) — Dùng cặp rối Bell (#2) và cổng xoay RY để vượt trần xác suất $75\%$ của vật lý cổ điển.
-7. Phân phối khóa lượng tử (BB84 & E91) — Ứng dụng đo trên hai cơ sở không trực giao ($Z, X$) và định lý No-Cloning vào bảo mật.
+### A — Nền tảng
+1. **Chồng chập, Cổng cơ bản 1–2 qubit & QRNG** *(Mục 8)* — Nền tảng mọi mạch lượng tử.
+2. **Trạng thái vướng víu đa qubit (Bell, GHZ, W)** *(Mục 8)* — Hiểu tích tensor và `CX`.
+3. **Phase Kickback** *(Mục 7)* — **Prerequisite bắt buộc** cho QPE và Hadamard Test.
+4. **Mạch động & Phép đo giữa mạch (`if_test`)** *(Mục 7)* — Cần cho Iterative QPE.
+5. **Tính toán thuận nghịch & Uncomputation** *(Mục 7)* — Cần khi dùng qubit phụ trợ trong LCU và HHL.
+6. **SWAP Test & Hadamard Test** *(Mục 7)* — **Prerequisite bắt buộc** để đo hàm tương quan (Loschmidt Echo, OTOC).
+7. **Phân rã cổng Unitary tổng quát (ZYZ, Barenco, Toffoli)** *(Mục 7)* — Hiểu chi phí cổng thực tế khi biên dịch.
+8. **Biên dịch mạch & Đánh giá nhiễu phần cứng (Transpilation & Benchmark A/B)** *(Mục 7)* — Nền tảng cho Error Budgeting trên `FakeBackend`.
 
-### Thuật toán Oracle / Hộp đen cổ điển
-8. Thuật toán Deutsch — Bài toán đơn giản nhất, là sự kết hợp giữa Superposition (#1) và Phase Kickback (#3).
-9. Thuật toán Deutsch–Jozsa — Mở rộng thuật toán Deutsch (#8) lên $n$ qubit với biến đổi $H^{\otimes n}$.
-10. Thuật toán Bernstein–Vazirani — Dùng cùng khung mạch Deutsch–Jozsa (#9) để khôi phục chuỗi bí mật $s$ sau 1 truy vấn.
-11. Thuật toán Simon — Nâng cấp lên hàm 2-1 có chu kỳ $s$, kết hợp quantum interference và linear algebra để giải hệ $\mathbb{F}_2$.
+### B — Giao thoa pha & Nền tảng Ước lượng năng lượng
+9. **Quantum Fourier Transform (QFT) & Approximate QFT** *(Mục 4)* — **Prerequisite** cho QPE.
+10. **Quantum Phase Estimation (QPE)** *(Mục 4)* — Trích xuất năng lượng $E$ từ $e^{-iHt}$.
+11. **Iterative QPE (Kitaev)** *(Mục 4)* — Tiết kiệm qubit đếm khi chạy trên máy NISQ.
 
-### Kỹ thuật thiết kế & Biên dịch mạch
-12. Reversible Computing, Uncomputation & Quantum Adders — Tự dựng mạch số học (AND, NAND, OR, NOR, CX, CCX, CSWAP) và set qubit ancilla về $\vert{}0\rangle$ để không phá hỏng giao thoa.
-13. SWAP Test & Hadamard Test — Dùng 1 qubit phụ trợ để đo trực tiếp độ chồng lấp $\vert{}\langle \psi\vert{}\phi\rangle\vert{}^2$ hoặc giá trị kỳ vọng $\langle\psi\vert{}U\vert{}\psi\rangle$.
-14. Phân rã cổng Unitary tổng quát (ZYZ Decomposition, Định lý Barenco, phân rã Toffoli) — Biến mọi ma trận Unitary thành chuỗi cổng cơ bản RZ, RY, CX.
-15. Biên dịch mạch & Đánh giá nhiễu phần cứng (Transpilation & Benchmark A/B) — Tối ưu độ sâu mạch và đo suy giảm độ trung thực trên các FakeBackend.
+### C — Encoding & Đo lường
+12. **Pauli Synthesis & Ordering (CNOT-ladder, Pauli Networks)** *(Mục 7)* — Biến $e^{-i\theta P}$ thành mạch tối ưu `CX`.
+13. **Pauli Grouping (QWC / FC) & Classical Shadows** *(Mục 7)* — Giảm số mạch phải đo khi tính kỳ vọng $\langle H \rangle$.
+14. **Đo hàm tương quan thời gian (Loschmidt Echo, Green's functions, OTOC)** *(Mục 7)* — Đại lượng vật lý chuẩn để đánh giá chất lượng mô phỏng.
+15. **Boson-to-Qubit Encodings (Unary, Binary, Gray code)** *(Mục 7)* — *(Thực hành ngay với **Mô hình Jaynes–Cummings**)*.
+16. **Fermion-to-Qubit Mappings (Jordan–Wigner, Parity, Bravyi–Kitaev)** *(Mục 7)* — *(Cần cho **Fermi–Hubbard**, **Phân tử $H_2$** và **SYK**)*.
+17. **Quantum State Preparation (Isometry, Adiabatic, QET/QSVT filter)** *(Mục 7)* — Hiểu chi phí thực của hộp $V_\psi$.
 
-### Khuếch đại biên độ & Bước đi ngẫu nhiên
-16. Grover's Search — Dùng Phase Kickback (#3) và bộ phản xạ Diffuser, tăng tốc tìm kiếm lên $O(\sqrt{N})$.
-17. Amplitude Amplification — Mở rộng Grover (#16) cho một quy trình chuẩn bị trạng thái $\mathcal{A}$ bất kỳ.
-18. Space Dilution — Một kỹ thuật toán ưu hóa độ chính xác lên 100%. 
-19. Quantum Walks — Dùng thanh ghi đồng xu và toán tử dịch chuyển để lan truyền nhanh trên đồ thị.
+### D — Mô phỏng Hamiltonian cốt lõi & Giảm thiểu nhiễu (NISQ)
+18. **Lie–Trotter–Suzuki Decomposition (bậc 1, 2, 2k)** *(Mục 1)* — Trụ cột tất định *(benchmark với **TFIM** và **Heisenberg**)*.
+19. **Error Budgeting (Algorithmic vs. Hardware Error)** *(Mục 2)* — Tìm điểm uốn tối ưu $r^*$ của số bước Trotter trên `FakeBackend`.
+20. **Error Mitigation (ZNE, PEC, Readout, Pauli Twirling, DD)** *(Mục 2)* — Khử nhiễu phần cứng khi mô phỏng trên máy thật / `FakeBackend`.
+21. **qDRIFT & qSWIFT** *(Mục 1)* — Trụ cột lấy mẫu ngẫu nhiên *(so sánh với Trotter trên **SYK** và **Hóa học lượng tử**)*.
+22. **Multi-Product Formulas (MPF — bản ngoại suy cổ điển)** *(Mục 1)* — Giảm sai số bậc thấp mà không tăng độ sâu quá lớn.
 
-### Biến đổi Fourier & Ước lượng pha
-20. Quantum Fourier Transform (QFT) & Approximate QFT — Chuyển trạng thái sang miền tần số bằng mạng cổng H, CP và SWAP.
-21. Phép cộng lượng tử miền tần số (Draper Quantum Adder) — Cộng số nguyên trực tiếp bằng góc xoay pha ngay sau bước QFT (#19).
-22. Quantum Phase Estimation (QPE) — Kết hợp chuỗi $C\text{-}U^{2^k}$ (#3) và $\text{QFT}^\dagger$ (#19) để trích xuất pha trị riêng.
-23. Iterative QPE (Kitaev's Phase Estimation) — Thay $t$ qubit đếm của QPE (#21) bằng 1 qubit duy nhất nhờ phép đo giữa mạch (#4).
-24. Quantum Counting (Đếm lượng tử) — Đưa toán tử lặp Grover (#16) vào làm cổng $U$ bên trong QPE (#21) để đếm số nghiệm $M$.
-25. Quantum Amplitude Estimation (QAE) — Kết hợp Khuếch đại biên độ (#17) và QPE (#21) để tăng tốc lấy mẫu Monte Carlo.
-26. Thuật toán Shor (Phân tích thừa số nguyên tố & Tìm chu kỳ modulo) — Ghép QPE (#21) với mạch nhân modulo thuận nghịch (#12) và thuật toán liên phân số.
+### E — Nhánh Biến phân & Thời gian ảo (Bổ trợ cho tìm trạng thái cơ bản)
+23. **Thiết kế Ansatz & Parameter-Shift Rule** *(Mục 3)* — Cần cho VQE và VQS.
+24. **VQE (Variational Quantum Eigensolver)** *(Mục 3)* — Tìm trạng thái cơ bản trên mạch nông *(thử với **TFIM** / **$H_2$**)*.
+25. **QITE & QLanczos** *(Mục 3)* — Tiến hóa thời gian ảo, tránh bẫy gradient của VQE.
+26. **VQS (McLachlan & TDVQA)** *(Mục 3)* — Mô phỏng động lực học thời gian thực bằng mạch nông.
 
-### Thuật toán biến phân & Học máy lượng tử (NISQ)
-27. Thiết kế Ansatz & Quy tắc Parameter-Shift Rule — Dựng mạch xoay tham số và tính đạo hàm chính xác bằng cách dịch góc $\pm \frac{\pi}{2}$.
-28. VQE (Variational Quantum Eigensolver) — Tìm năng lượng trạng thái cơ bản bằng cách kết hợp Ansatz (#26) với bộ tối ưu cổ điển.
-29. QAOA (Quantum Approximate Optimization Algorithm) — Biến thể của VQE (#27) giải bài toán tối ưu tổ hợp (Max-Cut, Ising/QUBO).
-30. Variational Quantum Simulation (VQS / Nguyên lý biến phân McLachlan) — Cập nhật trực tiếp tham số góc xoay (#27) để mô phỏng động lực học theo thời gian.
-31. Quantum Neural Networks (QNN), Quantum Kernel & Hiện tượng Barren Plateaus — Huấn luyện mô hình học máy lượng tử bằng Parameter-Shift (#26) và SWAP/Hadamard Test (#13).
+### F — Mô phỏng Nâng cao & Chịu lỗi (FTQC)
+27. **Linear Combination of Unitaries (LCU) & Chuỗi Taylor** *(Mục 1)* — **Prerequisite** cho MPF bản lượng tử, Qubitization và Composite Simulation.
+28. **Multi-Product Formulas (MPF — bản LCU)** *(Mục 1)* — Ghép kết hợp lượng tử bằng LCU.
+29. **Biên dịch lai (Composite / Hybrid Simulation, qFLO / qFlow)** *(Mục 1)* — Kết hợp tối ưu Trotter + qDRIFT + MPF + LCU.
+30. **Hệ phụ thuộc thời gian (Dyson Series, Magnus & Interaction Picture)** *(Mục 1)* — Mở rộng sang $H(t)$.
+31. **Phân rã độ sâu cố định (CSD & Cartan / KAK Decomposition)** *(Mục 1)* — Tối ưu đặc biệt cho hệ spin 1D đại số Lie đóng.
+32. **Tổng quát hóa Khuếch đại biên độ (Amplitude Amplification)** *(Mục 5)* & **Fixed-Point Quantum Search** *(Mục 5)* — Tăng xác suất *post-selection* cho LCU/HHL và làm cầu nối sang QSP.
+33. **Thuật toán HHL** *(Mục 1)* — Ứng dụng kết hợp QPE + mô phỏng $e^{iAt}$ + Uncomputation.
+34. **Quantum Walk (Szegedy) & Qubitization / Block-Encoding** *(Mục 1)* — Nhúng ma trận không Unitary để mô phỏng tối ưu.
+35. **QSVT & QSP** *(Mục 1)* — Khung lý thuyết tối hậu thống nhất toàn bộ đại số tuyến tính lượng tử.
+36. **Đo hội chứng lỗi (Mã lặp 3-qubit)** & **Gottesman–Knill / Magic State Distillation** *(Mục 2)* — Hiểu ước lượng tài nguyên *T-count / T-depth* trên máy FTQC.
 
-### Sửa lỗi lượng tử & Giảm thiểu nhiễu
-32. Giảm thiểu nhiễu lượng tử (Error Mitigation: ZNE, PEC, Readout Mitigation) — Kỹ thuật hậu xử lý khử nhiễu phần cứng dựa trên dữ liệu benchmark (#15).
-33. Đo hội chứng lỗi (Syndrome Measurement) & Mã lặp 3-qubit (Bit-flip / Phase-flip) — Dùng qubit phụ trợ phát hiện lỗi lật bit hoặc lật pha mà không làm sụp đổ dữ liệu.
-34. Mã Shor 9-qubit — Lồng ghép hai lớp mã lặp 3-qubit (#32) để sửa đồng thời mọi lỗi 1-qubit bất kỳ.
-35. Mã Steane (7-qubit CSS Code) & Cổng ngang (Transversal Gates) — Xây dựng mã sửa lỗi đối xứng từ mã Hamming cổ điển và khái niệm Stabilizer.
-36. Surface Code & Topological Codes (Toric Code, Color Code) — Mã hóa qubit logic trên lưới 2D lân cận bằng phép đo hội chứng ổn định (#32).
+---
 
-### Mô phỏng vật lý & Đại số tuyến tính nâng cao
-37. Mô phỏng tiến hóa thời gian bằng phân rã Lie–Trotter–Suzuki & qDRIFT — Xấp xỉ $e^{-iHt}$ thành chuỗi cổng xoay chuỗi Pauli khi các số hạng không giao hoán.
-38. Linear Combination of Unitaries (LCU) & Chuỗi Taylor cắt cụt — Tổng hợp tổ hợp tuyến tính các toán tử Unitary bằng cặp cổng PREPARE và SELECT.
-39. Thuật toán HHL (Harrow–Hassidim–Lloyd) — Giải hệ tuyến tính $Ax = b$ bằng cách ghép QPE (#21), mô phỏng Hamiltonian (#36) và Uncomputation (#12).
-40. Quantum Walk (Szegedy) & Qubitization / Block-Encoding — Nhúng ma trận bất kỳ vào khối Unitary lớn bằng LCU (#37) và bước đi lượng tử (#18).
-41. Quantum Singular Value Transformation (QSVT) & Quantum Signal Processing (QSP) — Khung lý thuyết tối hậu biến đổi đa thức giá trị kỳ dị trên Block-Encoding (#39), thống nhất cả Grover, QPE và HHL.
+### Các mục đọc cho vui.
+
+* **Mục 2:** `Shor 9-qubit`, `Steane 7-qubit`, `Surface Code & Topological Codes` *(tạm gác đến khi làm FTQC thực thụ)*.
+* **Mục 3:** `QAOA`, `QNN`, `Quantum Kernel` *(chỉ đọc lướt khái niệm Barren Plateaus)*.
+* **Mục 4:** `Draper Quantum Adder`, `Quantum Counting`, `Shor's Algorithm` *(chỉ đọc lướt bản $N=15$)*.
+* **Mục 5:** `Grover's Search` bản cơ bản *(chỉ cần nắm khái niệm phản xạ khi đọc đến Amplitude Amplification)*, `Quantum Walks` rời rạc trên đồ thị, `QAE`.
+* **Mục 6:** `Deutsch`, `Deutsch–Jozsa`, `Bernstein–Vazirani`, `Simon` *(nếu đã nắm Phase Kickback và $H^{\otimes n}$ rồi thì không cần học lại)*.
+* **Mục 8:** `BB84 & E91`, `CHSH & Bell Inequality`, `Quantum Teleportation & Superdense Coding`.
 
 ---
 
