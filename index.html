@@ -183,7 +183,14 @@
       <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
         <tr><td class="circuit-name">Fermion-to-Qubit Mappings — [Study carefully]<div class="category-description">Map fermionic creation and annihilation operators to Pauli strings using Jordan–Wigner, parity, or Bravyi–Kitaev mappings.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Fermionic operators, Pauli strings.</td></tr>
         <tr><td class="circuit-name">Boson-to-Qubit Encodings — [Intermediate]<div class="category-description">Truncate the Fock space and encode bosonic modes using unary, binary, or Gray-code representations.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Fock-space truncation, ladder operators.</td></tr>
-        <tr><td class="circuit-name">Pauli Synthesis &amp; Ordering — [Study carefully]<div class="category-description">Construct e<sup>-iθP</sup> and order Pauli terms to reduce neighboring CX pairs in Trotter circuits.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Pauli commutators, Pauli exponentials.</td></tr>
+        
+        
+        <tr><td class="circuit-name">Pauli Synthesis &amp; Ordering — [Study carefully]<div class="category-description">Construct e<sup>-iθP</sup> and order Pauli terms to reduce neighboring CX pairs in Trotter circuits.</div></td><td><div class="files">
+          <a class="file-link" href="site/pauli-synthesis-and-ordering.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynp/pauli-synthesis-and-ordering.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Pauli commutators, Pauli exponentials.</td></tr>
+        
+        
         <tr><td class="circuit-name">Quantum State Preparation — [Study carefully]<div class="category-description">Understand the gate cost of constructing V<sub>ψ</sub> to prepare |ψ⟩ from |0⟩ using isometry, adiabatic, or QET/QSVT methods.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Multi-controlled gates, adiabatic principles.</td></tr>
         <tr><td class="circuit-name">General Unitary Decomposition — [Study carefully]<div class="category-description">Apply ZYZ, Barenco, and Toffoli decompositions to express arbitrary unitaries and controlled operations.</div></td><td><div class="files"><a class="file-link" href="site/general-uniraty-decomposition.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/general-uniraty-decomposition.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">2×2 matrices, Euler angles, universal gate sets.</td></tr>
         <tr><td class="circuit-name">Reversible Computing &amp; Uncomputation — [Read carefully]<div class="category-description">Build reversible arithmetic circuits and reset ancilla qubits to |0⟩.</div></td><td><div class="files"><a class="file-link" href="site/reversible-computing-and-uncomputation.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynp/reversible-computing-and-uncomputation.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Unitary U†U=I, CX, CCX.</td></tr>
@@ -219,6 +226,18 @@
         <tr><td class="circuit-name">Fermi–Hubbard 1D or 2×2 — [Intermediate]<div class="category-description">Practice Jordan–Wigner and Bravyi–Kitaev mappings.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Fermion-to-qubit mappings, Pauli strings.</td></tr>
         <tr><td class="circuit-name">H₂ Molecule in Minimal Basis — [Intermediate]<div class="category-description">Connect Hamiltonian simulation with quantum chemistry, VQE, and QITE.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Pauli Hamiltonians, VQE, matrix exponentials.</td></tr>
         <tr><td class="circuit-name">Small SYK Model — [Study carefully]<div class="category-description">Stress-test Trotter, qDRIFT, LCU, and composite simulation approaches with many nonlocal terms.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">qDRIFT, LCU, many-term Hamiltonians.</td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="category">
+      <h1>Appendix</h1>
+      <p class="category-description">Some things are quite complex and need to be written separately.</p>
+      <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
+        <tr><td class="circuit-name">Gray-Synth</td><td><div class="files">
+          <a class="file-link" href="site/gray-synth.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="code/gray-synth.py">Code <span class="file-type">.py</span></a>
+          <a class="file-link" href="ipynp/gray-synth.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Pauli Synthesis and Ordering.</td></tr>
       </tbody></table>
     </section>
   </main>
