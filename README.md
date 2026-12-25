@@ -12,9 +12,9 @@ Mạch, thuật toán, kỹ thuật, tối ưu.
 
 ## Giới thiệu
 
-Kho lưu trữ này là một hành trình học tính toán lượng tử theo mức độ tăng dần: từ qubit và phép đo cơ bản, đến thuật toán oracle, biên dịch mạch, ước lượng pha, mô phỏng lượng tử và thuật toán biến phân.
+Chủ yếu là được phát triển từ các mạch có trong sách của Quantum Computation and Quantum Information của Nielson và Chuang, sau đó cải tiến thêm các thuật toán mới.
 
-Nội dung được triển khai dưới dạng notebook Jupyter để trực quan hóa kết quả và dưới dạng trang HTML để đọc trực tiếp trên trình duyệt.
+Thật là thú vị khi thấy có những thuật toán mà mới chỉ phát triển trong những năm 202x đúng không? Dù là Vật lý lượng tử đã được 120 năm, hay gần hơn nữa là Điện toán lượng tử đã trải qua 40 năm, nhưng đến nay vẫn còn quá nhiều vấn đề chưa được giải quyết, vẫn còn nhiều thuật toán mới đang được phát triển, đó thực sự là miền đất hứa.
 
 ## Mục lục
 
@@ -27,7 +27,7 @@ Nội dung được triển khai dưới dạng notebook Jupyter để trực qu
 
 ## Nội dung học tập
 
-Các chủ đề được sắp xếp theo thứ tự đề xuất. Thứ tự trước giúp ích cho việc hiểu các chủ đề tiếp theo, nhưng không bắt buộc đọc theo từng mục.
+Các chủ đề được sắp xếp theo thứ tự tôi đề xuất, vì nó chính là thứ tự tôi viết. Thứ tự trước giúp ích cho việc hiểu các chủ đề tiếp theo, nhưng không bắt buộc đọc theo từng mục.
 
 ### A - Nền tảng
 1. **Chồng chập, Cổng cơ bản 1–2 qubit & QRNG** *(Mục 8)* - Nền tảng mọi mạch lượng tử.
@@ -41,14 +41,14 @@ Các chủ đề được sắp xếp theo thứ tự đề xuất. Thứ tự t
 
 ### B - Giao thoa pha & Nền tảng Ước lượng năng lượng
 9. **Quantum Fourier Transform (QFT) & Approximate QFT** *(Mục 4)* - **Prerequisite** cho QPE.
-10. **Quantum Phase Estimation (QPE)** *(Mục 4)* - Trích xuất năng lượng $E$ từ $e^{-iHt}$.
+10. **Quantum Phase Estimation (QPE)** *(Mục 4)* - Trích xuất năng lượng $E \(\lambda_H)$ từ $e^{-iHt}$.
 11. **Iterative QPE (Kitaev)** *(Mục 4)* - Tiết kiệm qubit đếm khi chạy trên máy NISQ.
 
 ### C - Encoding & Đo lường
 12. **Pauli Synthesis & Ordering (CNOT-ladder, Pauli Networks)** *(Mục 7)* - Biến $e^{-i\theta P}$ thành mạch tối ưu `CX`.
-   * *Appendix a:* **Gray-Synth**.
-   * *Appendix b:* **Paulihedral**.
-   * *Appendix c:* **Rustiq**.
+   * *Appendix a:* **Gray-Synth** - $CNOT + \{R_z\}$, all-to-all.
+   * *Appendix b:* **Paulihedral** - $CNOT + $\{R_x, R_y, R_z\}$$, $G = (V, E)$.
+   * *Appendix c:* **Rustiq** $CNOT + $\{R_x, R_y, R_z\}$$, all-to-all.
 13. **Pauli Grouping (QWC / FC) & Classical Shadows** *(Mục 7)* - Giảm số mạch phải đo khi tính kỳ vọng $\langle H \rangle$.
 14. **Đo hàm tương quan thời gian (Loschmidt Echo, Green's functions, OTOC)** *(Mục 7)* - Đại lượng vật lý chuẩn để đánh giá chất lượng mô phỏng.
 15. **Boson-to-Qubit Encodings (Unary, Binary, Gray code)** *(Mục 7)* - *(Thực hành ngay với **Mô hình Jaynes–Cummings**)*.
