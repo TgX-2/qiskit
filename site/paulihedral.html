@@ -7803,22 +7803,22 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Paulihedral">Paulihedral<a class="anchor-link" href="#Paulihedral">¶</a></h1><p><em>arXiv:</em> <a href="https://arxiv.org/abs/2109.03371"><code>Paulihedral: A Generalized Block-Wise Compiler Optimization Framework For Quantum Simulation Kernels</code></a></p>
-<p><em>prequiresites:</em> <code>Pauli Synthesis &amp; Ordering</code></p>
+<p><em>prerequisites:</em> <code>Pauli Synthesis &amp; Ordering</code></p>
 <hr/>
 <h2 id="Ph%C3%A1t-bi%E1%BB%83u-b%C3%A0i-to%C3%A1n">Phát biểu bài toán<a class="anchor-link" href="#Ph%C3%A1t-bi%E1%BB%83u-b%C3%A0i-to%C3%A1n">¶</a></h2><p>Xét hệ $n$ qubit và một chuỗi $m$ phép quay Pauli (từ một bước Trotter, mạch hóa học, hoặc lớp QAOA):</p>
 <p>$$
-U = \prod_{k=1}^{m} \exp\!\left(-i \theta_k P_k\right), \quad P_k = \bigotimes_{j=1}^{n} \sigma_j^{(k)}, \quad \sigma_j^{(k)} \in \{I, X, Y, Z\}
+U = \prod_{k=m}^{1} \exp\!\left(-i \theta_k P_k\right) = e^{-i\theta_m P_m}\cdots e^{-i\theta_1 P_1}, \quad P_k = \bigotimes_{j=1}^{n} \sigma_j^{(k)}, \quad \sigma_j^{(k)} \in \{I, X, Y, Z\}
 $$</p>
-<p>mạch nối dây là đồ thị $G = (V, E)$, và biến trả lời cho câu hỏi liệu có cho phép sai số hay không.</p>
-<p>Paulihedral thật ra chính là một phiên bản tối ưu thông minh hơn của Pauli ordering + canceling (mục 3 trong bài Pauli Syntheis &amp; Ordering) nhưng thực tiễn hơn khi có thể thêm vào biến sai số, và mạch đồ thị nối dây trong máy tính lượng tử vật lý.</p>
+<p>(quy ước $P_1$ tác động đầu tiên lên trạng thái, khớp với thứ tự <code>qc.append(...)</code> trong Qiskit). Đầu vào còn gồm đồ thị kết nối vật lý (coupling graph) $G = (V, E)$ và một cờ cho biết có cho phép sai số xấp xỉ (Trotter) hay bắt buộc tương đương chính xác.</p>
+<p>Paulihedral mở rộng ý tưởng sắp xếp và triệt tiêu cổng (Pauli ordering + canceling) bằng cách tổ chức các chuỗi Pauli theo <strong>khối</strong> (<em>block-wise</em>, thường là các chuỗi cùng <em>support</em> hoặc giao hoán), tách tối ưu liên khối khỏi tối ưu nội khối, đồng thời tích hợp trực tiếp ràng buộc kết nối $G$ và sai số xấp xỉ vào quá trình tổng hợp mạch.</p>
 <hr/>
-<h2 id="Th%E1%BB%A9-t%E1%BB%B1-%C6%B0u-ti%C3%AAn">Thứ tự ưu tiên<a class="anchor-link" href="#Th%E1%BB%A9-t%E1%BB%B1-%C6%B0u-ti%C3%AAn">¶</a></h2><p>Với $L$ khối Pauli và mỗi khối có $k_i$ chuỗi trên $n$ qubit, không gian tìm kiếm nó thực sự là khổng lồ, là tổ hợp của:</p>
+<h2 id="Th%E1%BB%A9-t%E1%BB%B1-%C6%B0u-ti%C3%AAn">Thứ tự ưu tiên<a class="anchor-link" href="#Th%E1%BB%A9-t%E1%BB%B1-%C6%B0u-ti%C3%AAn">¶</a></h2><p>Với $L$ khối Pauli, khối thứ $l$ chứa $k_l$ chuỗi trên $n$ qubit, không gian tìm kiếm là tổ hợp của:</p>
 <ul>
-<li>Hoán vị liên khối: $L!$ cách sắp xếp (với trotter bậc 1, với mạch chính xác thì thu hẹp lại theo đồ thị giao hoán).</li>
-<li>Hoán vị nội khối: $\prod_{l = 1}^L k_l!$ cách sắp xếp.</li>
+<li>Hoán vị liên khối: tối đa $L!$ cách sắp xếp (Trotter bậc 1 cho phép đảo tự do; với mạch chính xác, không gian bị thu hẹp theo đồ thị giao hoán giữa các khối).</li>
+<li>Hoán vị nội khối: $\prod_{l=1}^{L} k_l!$ cách sắp xếp (nếu các chuỗi trong cùng khối giao hoán đôi một thì vẫn đảo tự do ngay cả ở mạch chính xác).</li>
 <li>Ánh xạ qubit $\pi$: $n!$ cách đặt qubit logic lên chip vật lý.</li>
 </ul>
-<p>Vì vậy có rất nhiều nghiệm cho việc sắp xếp, đây thực sự là một bài toán NP-Hard, khó mà có một công thức chung để áp dụng, chúng ta buộc phải áp dụng các tiêu chí và thứ tự ưu tiên để có thể tối ưu nhất cho mọi bài.</p>
+<p>Đây là bài toán tối ưu tổ hợp khó (NP-hard) nên khó có công thức đóng tổng quát. Thay vào đó, ta dùng các tiêu chí heuristic theo thứ tự ưu tiên dưới đây để tìm nghiệm tốt trong thời gian hợp lý:</p>
 <table>
 <thead>
 <tr>
@@ -7831,27 +7831,27 @@ $$</p>
 <tr>
 <td style="text-align:left">1</td>
 <td style="text-align:left">Liên thông trên đồ thị $G$</td>
-<td style="text-align:left">Rõ ràng là 1 <code>SWAP</code> = 3 <code>CNOT</code>. Ưu tiên xếp các chuỗi đã liên thông sẵn, và đẩy các chuỗi mà cần nhiều <code>SWAP</code> để liên thông xuống dưới</td>
+<td style="text-align:left">Mỗi <code>SWAP</code> tốn 3 <code>CNOT</code>. Ưu tiên gom và chạy các chuỗi đã liên thông trước, đẩy chuỗi cần <code>SWAP</code> xuống <strong>cuối</strong> để vừa không phá ánh xạ sớm vừa có thể áp dụng <em>lazy SWAP</em> (bỏ hoàn nguyên ánh xạ cuối mạch).</td>
 </tr>
 <tr>
 <td style="text-align:left">2</td>
 <td style="text-align:left">Trùng ký tự Pauli liên thông</td>
-<td style="text-align:left">Đếm số qubit $j$ mà $\sigma_j^{(k)} = \sigma_j^{(k+1)} \neq I$ (đặc biệt khi chúng nối liền với nhau trên đồ thị)</td>
+<td style="text-align:left">Đếm số qubit $j$ liên thông trên $G$ mà $\sigma_j^{(k)} = \sigma_j^{(k+1)} \neq I$. Khi ký tự giống nhau, không có cổng 1-qubit (<code>H</code>, <code>Rx(±π/2)</code>) chen giữa hai thang <code>CNOT</code>, nên các <code>CNOT</code> kề nhau triệt tiêu trực tiếp.</td>
 </tr>
 <tr>
 <td style="text-align:left">3</td>
-<td style="text-align:left">Hỗ trợ lồng nhau / Ít thêm bớt qubit</td>
-<td style="text-align:left">Ưu tiên chuyển tiếp kiểu graycode (số vị trí đổi giữa $\{I, X, Y, Z\}$ ít nhất), ví dụ $Z_1Z_2 \to Z_1Z_2Z_3 \to Z_1Z_2Z_3Z_4$</td>
+<td style="text-align:left">Hỗ trợ lồng nhau / Khoảng cách mã Gray</td>
+<td style="text-align:left">Ưu tiên chuỗi kế tiếp thay đổi ít vị trí trên $\{I, X, Y, Z\}$ nhất, đặc biệt là <em>nested support</em> (mở rộng từng qubit một, ví dụ $Z_1 Z_2 \to Z_1 Z_2 Z_3 \to Z_1 Z_2 Z_3 Z_4$, mỗi bước chỉ thêm một cạnh trên thang <code>CNOT</code>).</td>
 </tr>
 <tr>
 <td style="text-align:left">4</td>
-<td style="text-align:left">Độ sâu mạch &amp; Cổng 1 qubit</td>
-<td style="text-align:left">Xếp hai chuỗi rời nhau (<code>supp</code> không giao) cạnh nhau giúp chạy song song, nhưng không hủy <code>CNOT</code>. Trên chip có nhiễu decoherence cao, mạch nông hơn đôi khi thắng mạch ít <code>CNOT</code> hơn vài cổng</td>
+<td style="text-align:left">Độ sâu mạch &amp; cổng 1-qubit</td>
+<td style="text-align:left">Xếp hai chuỗi có <code>support</code> rời nhau cạnh nhau giúp chạy song song nhưng không hủy <code>CNOT</code>. Trên chip có nhiễu mất kết hợp (decoherence) lớn, mạch nông hơn đôi khi thắng mạch ít hơn vài <code>CNOT</code>. Ngoài ra, các cổng đổi cơ sở liên tiếp trên cùng qubit có thể gộp thành một cổng 1-qubit duy nhất.</td>
 </tr>
 <tr>
 <td style="text-align:left">5</td>
 <td style="text-align:left">Sai số giao hoán</td>
-<td style="text-align:left">Khi đã tối ưu tất cả các mục trên thì điều cuối cùng chúng ta cần chú ý là sai số, khi nhiều nghiệm hòa nhau về chi phí mạch, ưu tiên thứ tự giữ các số hạng giao hoán đứng gần nhau, nếu không kiểm soát, việc đảo tùy ý vẫn đúng bậc $O((\Delta t)^2)$ nhưng có thể làm hằng số sai số phình to</td>
+<td style="text-align:left">Khi nhiều thứ tự hòa nhau về số <code>CNOT</code>, xét khai triển BCH bậc 2: $U = \exp\!\left(-i\Delta t \sum_k H_k - \frac{(\Delta t)^2}{2}\sum_{j &lt; k}[H_k, H_j] + O((\Delta t)^3)\right)$. Các cặp <strong>giao hoán</strong> ($[H_k, H_j]=0$) không tạo sai số khi đổi chỗ; việc sắp lại các cặp <strong>không giao hoán</strong> làm đổi dấu từng số hạng $[H_k, H_j]$, có thể giúp triệt tiêu hoặc làm phình hằng số sai số dù vẫn giữ bậc $O((\Delta t)^2)$.</td>
 </tr>
 </tbody>
 </table>
@@ -7865,19 +7865,20 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Ví dụ 1:</strong> Xét hệ $n = 4$ qubit ($q_1, q_2, q_3, q_4$) chạy trên phần cứng chỉ được phép nối giữa ba thanh ghi 1-2, 2-3, 3-4.</p>
+<p><strong>Ví dụ 1:</strong> Xét hệ $n = 4$ qubit ($q_1, q_2, q_3, q_4$) chạy trên chip có đồ thị đường thẳng gồm ba cạnh nối $1\text{--}2$, $2\text{--}3$, $3\text{--}4$.</p>
 <p>Trotter bậc 1:</p>
 <p>$$
-U = \prod_{k = 1}^{5} e^{-i\theta_k P_k}
+U = \prod_{k=5}^{1} e^{-i\theta_k P_k}
 $$</p>
-<p>với sai số là được phép sai số, miễn là trong sai số Trotter $O((\Delta t)^2)$. Với các $P_k$ như sau:</p>
+<p>được phép đổi thứ tự trong sai số Trotter $O((\Delta t)^2)$. Các chuỗi Pauli:</p>
 <ul>
-<li>$P_1 = Z_1Z_2X_3Y_4 - \theta_1$</li>
-<li>$P_2 = Z_1Z_4 - \theta_2$</li>
-<li>$P_3 = Z_1Z_2Y_3X_4 - \theta_3$</li>
-<li>$P_4 = Z_1Z_2Z_3 - \theta_4$</li>
-<li>$P_5 = Z_1Z_2Z_3Z_4 - \theta_5$</li>
+<li>$P_1 = Z_1 Z_2 X_3 Y_4$ (góc $\theta_1$, chuỗi Qiskit <code>"YXZZ"</code>)</li>
+<li>$P_2 = Z_1 Z_4$ (góc $\theta_2$, chuỗi Qiskit <code>"ZIIZ"</code>)</li>
+<li>$P_3 = Z_1 Z_2 Y_3 X_4$ (góc $\theta_3$, chuỗi Qiskit <code>"XYZZ"</code>)</li>
+<li>$P_4 = Z_1 Z_2 Z_3$ (góc $\theta_4$, chuỗi Qiskit <code>"IZZZ"</code>)</li>
+<li>$P_5 = Z_1 Z_2 Z_3 Z_4$ (góc $\theta_5$, chuỗi Qiskit <code>"ZZZZ"</code>)</li>
 </ul>
+<p><em>(Lưu ý: Qiskit đánh chỉ số 0-based từ phải sang trái <code>q3 q2 q1 q0</code>, tức $q_1 \leftrightarrow 0, \dots, q_4 \leftrightarrow 3$.)</em></p>
 <hr/>
 </div>
 </div>
@@ -7889,15 +7890,15 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Nếu chúng ta trâu mạch thì sao?</p>
+<p>Nếu tổng hợp ngây thơ bằng thang <code>CNOT</code> thông thường và hoàn nguyên ánh xạ sau <code>P_2</code>:</p>
 <ul>
-<li>$P_1$ - 3 + 3 = 6 CNOT</li>
-<li>$P_2$ - 6 (SWAP(1, 2) + SWAP(3, 4)) + 2 + 6 (uncompute lại SWAP) = 14 CNOT</li>
-<li>$P_3$ - 3 + 3 = 6 CNOT</li>
-<li>$P_4$ - 2 + 2 = 4 CNOT</li>
-<li>$P_5$ - 3 + 3 = 6 CNOT</li>
+<li>$P_1$: $3 + 3 = 6$ <code>CNOT</code></li>
+<li>$P_2$: $6$ (<code>SWAP(1,2) + SWAP(3,4)</code>) $+ 2 + 6$ (hoàn nguyên <code>SWAP</code>) $= 14$ <code>CNOT</code></li>
+<li>$P_3$: $3 + 3 = 6$ <code>CNOT</code></li>
+<li>$P_4$: $2 + 2 = 4$ <code>CNOT</code></li>
+<li>$P_5$: $3 + 3 = 6$ <code>CNOT</code></li>
 </ul>
-<p>Tổng cộng là 36 cổng CNOT nếu ta dùng CNOT Ladder thông thường.</p>
+<p>Tổng cộng <strong>36 cổng <code>CNOT</code></strong>.</p>
 <hr/>
 </div>
 </div>
@@ -7909,30 +7910,29 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Sắp xếp thứ tự:</p>
-<p><strong>Tiêu chuẩn 1:</strong> Liên thông trên đồ thị $G$</p>
-<p>Rõ ràng là ta sẽ ném $P_2$ xuống cuối khi nó nối giữa đỉnh 1 và đỉnh 4, hai đỉnh không có cạnh nối trực tiếp trên đồ thị. Các $P_k$ khác thì cứ để vậy.</p>
-<p>Thứ tự hiện tại:</p>
-<p><code>P_1</code> <code>P_3</code> <code>P_4</code> <code>P_5</code></p>
-<p><code>P_2</code></p>
-<p><strong>Tiêu chuẩn 2:</strong> Trùng ký tự Pauli liên thông</p>
-<p>Ta thấy rằng $P_1, P_3, P_5$ có cùng tập đỉnh liên thông mà nó sẽ tác động lên, đó là $\{1, 2, 3, 4\}$, vì vậy chúng ta sẽ ưu tiên chúng xếp cạnh nhau.</p>
-<p>Thứ tự hiện tại:</p>
-<p><code>P_4</code></p>
-<p><code>P_1</code> <code>P_3</code> <code>P_5</code></p>
-<p><code>P_2</code></p>
-<p><strong>Tiêu chuẩn 3:</strong> Graycode</p>
-<p>Tiền tố của $P_4$ và $P_5$ dài đến 3 ($Z_1Z_2Z_3$), trong khi đó là tiền tố của $P_1$, $P_3$ và $P_5$ có độ dài là 2, vì vậy chúng ta sẽ ưu tiên sắp xếp $P_4$ và $P_5$ cạnh nhau, và sau đó là $P_5$ nối với $P_1P_3$ (theo tôi nghĩ là $P_3P_1$ cũng được thôi).</p>
-<p>Thứ tự hiện tại:</p>
-<p><code>P_4</code> <code>P_5</code></p>
-<p><code>P_1</code> <code>P_3</code></p>
-<p><code>P_2</code></p>
-<p><strong>Tiêu chuẩn 4:</strong> Độ sâu mạch &amp; Cổng 1 qubit</p>
-<p>Hiện tại mạch đang không có 2 <code>supp</code> nào không giao nhau, vậy nên chúng ta bỏ qua tiêu chí này.</p>
-<p><strong>Tiêu chuẩn 5:</strong> Sai số giao hoán</p>
-<p>Bỏ qua</p>
+<p>Sắp xếp thứ tự theo 5 tiêu chí:</p>
+<p><strong>Tiêu chí 1:</strong> Liên thông trên đồ thị $G$</p>
+<p>Đẩy $P_2 = Z_1 Z_4$ xuống cuối vì hai đỉnh $1$ và $4$ không kề nhau trên đường thẳng. Bốn chuỗi còn lại đều liên thông: <code>{P_1, P_3, P_4, P_5}</code>, rồi đến <code>P_2</code>.</p>
+<p><strong>Tiêu chí 2 &amp; 3:</strong> Trùng ký tự Pauli liên thông &amp; hỗ trợ lồng nhau (mã Gray)</p>
+<p>So sánh số ký tự Pauli trùng nhau ($\sigma_j^{(k)} = \sigma_j^{(k+1)} \neq I$):</p>
+<ul>
+<li>$(P_4, P_5)$: trùng <strong>3</strong> ký tự liên tiếp ($Z_1 Z_2 Z_3$) và lồng nhau $\{1,2,3\} \subset \{1,2,3,4\}$ (khác đúng 1 vị trí $I_4 \to Z_4$) $\implies$ hủy được 2 cặp <code>CNOT</code> (<code>cx(0,1)</code> và <code>cx(1,2)</code>).</li>
+<li>Mọi cặp còn lại trong $\{P_1, P_3, P_4, P_5\}$ đều chỉ trùng <strong>2</strong> ký tự ($Z_1 Z_2$): dù $P_1, P_3, P_5$ có cùng <em>support</em> $\{1,2,3,4\}$, các ký tự khác nhau trên $(q_3, q_4)$ chèn cổng <code>H</code>/<code>Rx(±π/2)</code> giữa hai thang nên trong tổng hợp thang thuần ta chỉ giữ chung được <code>cx(0,1)</code> xuyên suốt cả 4 số hạng đầu.</li>
+</ul>
+<p>Vì vậy, mọi thứ tự giữ $P_4$ và $P_5$ kề nhau và đặt $P_2$ cuối (gồm cả <code>P_4 P_5 P_1 P_3 P_2</code> lẫn <code>P_1 P_4 P_5 P_3 P_2</code>) đều tốn đúng <strong>14 <code>CNOT</code></strong> cho 4 số hạng đầu (tức <strong>13 <code>CNOT</code></strong> khi giữ sống <code>cx(0,1)</code>):</p>
+<ul>
+<li><strong>Phương án Steiner (24 <code>CNOT</code>, giữ ánh xạ gốc):</strong> Dùng cây Steiner $5 + 5 = 10$ <code>CNOT</code> cho $P_2$, rồi đóng <code>cx(0,1)</code> $\implies 13 + 10 + 1 = 24$ <code>CNOT</code>.</li>
+<li><strong>Phương án Lazy SWAP (20 <code>CNOT</code>, đầu ra <code>(q2, q1, q4, q3)</code>):</strong> Hấp thụ <code>cx(0,1)</code> đang treo sống vào <code>SWAP(0,1)</code> thành 2 <code>CNOT</code> (<code>cx(1,0); cx(0,1)</code>), thêm <code>SWAP(2,3)</code> (3 <code>CNOT</code>) và thực thi $P_2$ (2 <code>CNOT</code>), không hoàn nguyên cuối mạch $\implies 13 + 2 + 3 + 2 = 20$ <code>CNOT</code>.</li>
+</ul>
+<p><strong>Tiêu chí 4:</strong> Độ sâu mạch &amp; cổng 1-qubit</p>
+<p>Không có hai chuỗi rời nhau (<code>support</code> không giao) nên không song song hóa liên chuỗi được. Tuy nhiên, nếu xếp <code>P_1</code> cạnh <code>P_3</code>, hai lớp cổng đổi cơ sở liên tiếp ở $(q_3, q_4)$ có thể gộp thành một cổng 1-qubit mỗi dây.</p>
+<p><strong>Tiêu chí 5:</strong> Sai số giao hoán (phá vỡ thế hòa)</p>
+<p>Trong $\{P_1, \dots, P_5\}$, đúng 4 cặp không giao hoán là:
+$[P_1, P_2] = 2i Z_2 X_3 X_4$, $[P_3, P_2] = -2i Z_2 Y_3 Y_4$, $[P_1, P_4] = -2i Y_3 Y_4$, và $[P_3, P_4] = 2i X_3 X_4$.
+Vì 4 chuỗi này trực giao từng đôi một, chuẩn Frobenius của sai số bậc 2 không đổi theo hoán vị — cần đo bằng <strong>chuẩn phổ</strong> (<code>ord=2</code>). Khi đặt <code>P_1 P_4 P_5 P_3 P_2</code> thay vì <code>P_4 P_5 P_1 P_3 P_2</code>, số <code>CNOT</code> không đổi (<code>20</code> / <code>24</code>) nhưng tại $\Delta t = 0{,}05$ (hệ số $1$), sai số chuẩn phổ giảm một nửa từ <code>0.009979</code> xuống <strong><code>0.004996</code></strong> (cũng thấp hơn <code>0.002417</code> $\to$ <code>0.001882</code> với bộ trọng số <code>thetas</code>).</p>
+<p><em>(Mở rộng ngoài thang Pauli thuần: nếu giữ <code>P_3, P_1</code> kề nhau theo thứ tự <code>P_4 P_5 P_3 P_1 P_2</code> và bọc $\{P_3, P_1\}$ bằng phép liên hợp Clifford <code>cx(2,3); rx(π/2, 2)</code>, sau <code>cx(0,1)</code> chúng trở thành $Z_1 Z_2 Z_3$ và $Z_1 Z_2 Z_3 Z_4$; cổng <code>cx(2,3)</code> khi hoàn tác triệt tiêu luôn với <code>SWAP(2,3)</code>, kéo mạch xuống <strong>16 <code>CNOT</code></strong>, hoặc <strong>22 <code>CNOT</code></strong> nếu hoàn nguyên bằng Steiner — đổi lại sai số chuẩn phổ giữ ở mức <code>0.009979</code>.)</em></p>
 <hr/>
-<p>Code tham khảo, so sánh giữa các mạch với các kiểu cài tối ưu khác nhau.</p>
+<p>Code tham khảo so sánh các phương án tối ưu:</p>
 </div>
 </div>
 </div>

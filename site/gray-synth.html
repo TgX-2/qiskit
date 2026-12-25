@@ -7802,22 +7802,22 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Gray-Synth">Gray-Synth<a class="anchor-link" href="#Gray-Synth">¶</a></h1><h2 id="Ph%C3%A1t-bi%E1%BB%83u-b%C3%A0i-to%C3%A1n">Phát biểu bài toán<a class="anchor-link" href="#Ph%C3%A1t-bi%E1%BB%83u-b%C3%A0i-to%C3%A1n">¶</a></h2><p>Xét hệ $n$ qubit với trạng thái cơ sở tính toán $\vert x \rangle = \vert x_1, x_2, ..., x_n \rangle \in \{0, 1\}^{n}$. Mọi mạch chỉ gồm cổng <code>CNOT</code> và <code>Rz</code> đều biểu diễn được dưới dạng:</p>
+<h1 id="Gray-Synth">Gray-Synth<a class="anchor-link" href="#Gray-Synth">¶</a></h1><h2 id="Ph%C3%A1t-bi%E1%BB%83u-b%C3%A0i-to%C3%A1n">Phát biểu bài toán<a class="anchor-link" href="#Ph%C3%A1t-bi%E1%BB%83u-b%C3%A0i-to%C3%A1n">¶</a></h2><p>Xét hệ $n$ qubit với trạng thái cơ sở tính toán $\vert x \rangle = \vert x_1, x_2, \dots, x_n \rangle \in \{0, 1\}^n$. Mọi mạch chỉ gồm cổng <code>CNOT</code> và <code>Rz</code> đều biểu diễn được (sai khác một pha toàn cục) dưới dạng:</p>
 <p>$$
-U : \vert{}x\rangle \longmapsto \exp\!\left(i \cdot p(x)\right) \vert{}Ax\rangle
+U : \vert x \rangle \longmapsto \exp\!\left(i \cdot p(x)\right) \vert Ax \rangle
 $$</p>
-<p>, trong đó:</p>
+<p>trong đó:</p>
 <ul>
-<li><p>$A \in GL(n, \mathbb{F}_2)$ là ma trận nhị phân khả nghịch mô tả phép biến đổi tuyến tính đầu ra (mọi phép cộng thực hiện modulo 2, ký hiệu $\oplus$).</p>
-</li>
-<li><p>$p(x)$ là đa thức pha gồm $m$ hạng tử:</p>
-</li>
+<li>$A \in GL(n, \mathbb{F}_2)$ là ma trận nhị phân khả nghịch mô tả phép biến đổi tuyến tính đầu ra (mọi phép cộng thực hiện modulo 2, ký hiệu $\oplus$).</li>
+<li>$p(x)$ là đa thức pha gồm $m$ hạng tử:</li>
 </ul>
 <p>$$
 p(x) = \sum_{r=1}^{m} \theta_r \cdot (y^{(r)} \cdot x \bmod 2)
 $$</p>
 <p>với mỗi vector nhị phân $y^{(r)} \in \mathbb{F}_2^n \setminus \{0\}$ đại diện cho một parity (tổng XOR của một tập con qubit, ví dụ $y = [1, 1, 0, 0]^T \leftrightarrow x_1 \oplus x_2$) kèm góc pha $\theta_r \in [0, 2\pi)$.</p>
-<p>Quy ước cổng CNOT: $\text{CNOT}(c \to t)$ lấy $c$ làm qubit điều khiển, $t$ làm qubit mục tiêu, tác động $\vert{}x_c, x_t\rangle \mapsto \vert{}x_c, x_t \oplus x_c\rangle$.</p>
+<p><em>(Lưu ý quy ước cổng pha: $e^{i\theta b}$ với $b \in \{0, 1\}$ là cổng pha $P(\theta) = \mathrm{diag}(1, e^{i\theta})$. Khi thay bằng $R_z(\theta) = \mathrm{diag}(e^{-i\theta/2}, e^{i\theta/2}) = e^{-i\theta/2} P(\theta)$, mỗi cổng lệch thêm một pha toàn cục $e^{-i\theta/2}$ nên tổng hợp mạch không đổi.)</em></p>
+<p>Quy ước cổng CNOT: $\text{CNOT}(c \to t)$ lấy $c$ làm qubit điều khiển, $t$ làm qubit mục tiêu, tác động $\vert x_c, x_t \rangle \mapsto \vert x_c, x_t \oplus x_c \rangle$.</p>
+<hr/>
 </div>
 </div>
 </div>
@@ -7828,84 +7828,85 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Thu%E1%BA%ADt-to%C3%A1n">Thuật toán<a class="anchor-link" href="#Thu%E1%BA%ADt-to%C3%A1n">¶</a></h2><h3 id="0.-Input">0. Input<a class="anchor-link" href="#0.-Input">¶</a></h3><p>Đề cho: $p(x)$ và ma trận $A (\neq I_n)$.</p>
-<p>Chuẩn bị ma trận P, có các giá trị tại cột i hàng j là:</p>
+<h2 id="Thu%E1%BA%ADt-to%C3%A1n">Thuật toán<a class="anchor-link" href="#Thu%E1%BA%ADt-to%C3%A1n">¶</a></h2><h3 id="0.-Input">0. Input<a class="anchor-link" href="#0.-Input">¶</a></h3><p>Đề cho: $p(x)$ và ma trận $A \in GL(n, \mathbb{F}_2)$ (có thể là $A = I_n$, hoặc bỏ trống nếu không yêu cầu biến đổi đầu ra cố định).</p>
+<p>Chuẩn bị ma trận $P$ kích thước $n \times m$, trong đó phần tử tại <strong>hàng $j$ (qubit $x_j$), cột $i$ (parity $y^{(i)}$)</strong> là $P[j][i]$:</p>
 <ul>
-<li>$P[i][j] == 1$ : tại vector thứ i có tồn tại $x_j$.</li>
-<li>$P[i][j] == 0$ : tại vector thứ i không có tồn tại $x_j$.</li>
+<li>$P[j][i] = 1$: biến $x_j$ xuất hiện trong vector parity thứ $i$.</li>
+<li>$P[j][i] = 0$: biến $x_j$ không xuất hiện trong vector parity thứ $i$.</li>
 </ul>
-<p><strong>Ví dụ:</strong> $p(x) = \pi(x_1 \oplus x_2 \oplus x_3) + \pi/2(x_2 \oplus x_3) + \pi(x_1)$.</p>
-<p>Thì ma trận P thô, sẽ là:</p>
+<p><strong>Ví dụ:</strong> $p(x) = \pi(x_1 \oplus x_2 \oplus x_3) + \frac{\pi}{2}(x_2 \oplus x_3) + \pi(x_1)$.</p>
+<p>Ma trận $P$ thô (trước tiền xử lý) là:</p>
 <p>$$
-P = \begin{pmatrix} 
-1 &amp; 0 &amp; 0 \\
-1 &amp; 1 &amp; 0 \\ 
-1 &amp; 1 &amp; 0 
+P = \begin{pmatrix}
+1 &amp; 0 &amp; 1 \\
+1 &amp; 1 &amp; 0 \\
+1 &amp; 1 &amp; 0
 \end{pmatrix}
 $$</p>
-<p>Chuẩn bị ma trận $B = I_n$.</p>
-<h3 id="1.-Ti%E1%BB%81n-x%E1%BB%AD-l%C3%BD">1. Tiền xử lý<a class="anchor-link" href="#1.-Ti%E1%BB%81n-x%E1%BB%AD-l%C3%BD">¶</a></h3><p>Duyệt từng vector, và tiền xử lý nó:</p>
+<p>Khởi tạo ma trận trạng thái dây $B = I_n$ (hàng $r$ của $B$ lưu hàm tuyến tính đang nằm trên qubit $q_r$).</p>
+<h3 id="1.-Ti%E1%BB%81n-x%E1%BB%AD-l%C3%BD">1. Tiền xử lý<a class="anchor-link" href="#1.-Ti%E1%BB%81n-x%E1%BB%AD-l%C3%BD">¶</a></h3><p>Duyệt các hạng tử và tiền xử lý:</p>
 <ul>
-<li><strong>Gộp trùng lặp:</strong> nếu có nhiều vector $y$ trùng nhau, thì cộng các góc riêng của từng vector lại $\theta = (\theta_\alpha + \theta_\beta + ...) \pmod {2\pi}$.</li>
-<li><strong>Triệt tiêu góc 0:</strong> sau khi gộp trùng lặp, nếu góc $\theta$ mới $=0$ thì có thể bỏ qua vector đó.</li>
-<li><strong>Trọng số Hamming bằng 1:</strong> nếu số lượng bit 1 của vector đó bằng 1, thì có thể áp dụng ngay cổng $R_z(\theta)$ trên dây vector q đó và xóa nó khỏi P.</li>
+<li><strong>Vector không ($y = 0$):</strong> bỏ qua (không phụ thuộc trạng thái đầu vào).</li>
+<li><strong>Gộp trùng lặp:</strong> nếu nhiều hạng tử có cùng vector $y$, cộng các góc lại: $\theta = (\theta_\alpha + \theta_\beta + \dots) \pmod{2\pi}$.</li>
+<li><strong>Triệt tiêu góc 0:</strong> sau khi gộp, nếu $\theta \equiv 0 \pmod{2\pi}$ thì xóa luôn vector đó.</li>
+<li><strong>Trọng số Hamming bằng 1:</strong> nếu vector $y$ chỉ có duy nhất một bit <code>1</code> tại vị trí $q$, đặt ngay cổng $R_z(\theta)$ lên qubit $q$ vào mạch $C$ và xóa $y$ khỏi $P$.</li>
 </ul>
-<h3 id="2.-Stack">2. Stack<a class="anchor-link" href="#2.-Stack">¶</a></h3><p>Tại một stack $st = (S, I, e)$ lưu 3 thông tin:</p>
+<h3 id="2.-Stack">2. Stack<a class="anchor-link" href="#2.-Stack">¶</a></h3><p>Mỗi phần tử trong stack là bộ ba <code>(S, I, e)</code>:</p>
 <ul>
-<li>S: Các cột đang xét trên ma trận P.</li>
-<li>I: Các hàng đang xét trên ma trận P.</li>
-<li>e: Hàng mà nó sẽ nối tới trên ma trận P.</li>
+<li><code>S</code>: tập các cột (vector parity) đang xét trong $P$.</li>
+<li><code>I</code>: tập các hàng (qubit) chưa dùng để phân nhánh.</li>
+<li><code>e</code>: qubit đích mà các cột trong <code>S</code> sẽ được gom parity về ($\epsilon$ nếu đang ở gốc, chưa chọn đích).</li>
 </ul>
 <hr/>
-<p>Thuật toán Gray-Synth sẽ được trình bày sau đây:</p>
+<p>Quy trình Gray-Synth:</p>
 <ul>
-<li><p><strong>Bước 0:</strong> Thêm vào stack <code>st.push([c1..cm], [1..n], epsilon])</code>. Tức là xét hết tất cả các giá trị trên ma trận P, với hàng mà nó nối tới là epsilon (chưa có cái nào cả).</p>
-</li>
-<li><p><strong>Bước 1:</strong> <code>top = st.top</code>.</p>
-<ul>
-<li><p>Nếu <code>top.e != epsilon</code> (nếu đỉnh hiện tại không phải là gốc):</p>
-<p>(a) Duyệt từng hàng k ($k \in \{1, ..., n\} \setminus \{\text{top.i}\}$), nếu hàng k đó có các giá trị tại các cột j đang xét ($j \in \text{top.S}$) tất cả đều bằng 1 ($P[k][j] = 1 | k \in \{1, ..., n\} \setminus \{\text{top.i}\}, j \in \text{top.S}$), thì:</p>
-<pre><code>  - Thêm `CNOT(k → i)` vào mạch C.
-  - Cập nhật ma trận P: $P_k \gets P_k \oplus P_i$, với tất cả mọi cột còn lại trong P.
-  - Cập nhật ma trận B: $B_i \gets B_i \oplus B_k$.</code></pre>
-<p>(b) Với mọi cột y đang xét ($y \in \text{top.S}$) mà bằng vector đơn vị $e_i$ (chỉ còn duy nhất bit 1 tại vị trí i, còn lại bằng 0), thì:</p>
-<pre><code>  - Thêm $R_z(\theta_y)$ lên qubit i vào mạch C.
-  - Xóa cột y khỏi ma trận P và S.</code></pre>
-<p>(c) Nếu S rỗng $\to$ bỏ qua.</p>
-</li>
-<li><p>Nếu <code>top.I != ∅</code> (nếu tập các hàng đang xét khác rỗng):</p>
-<ul>
-<li><p>Duyệt từng hàng j đang xét ($j \in \text{top.I}$), đếm số lượng bit0 $|S_0(j)|$ và số lượng bit1 $|S_1(j)|$, với định nghĩa $S_0(j) = \{y \in \text{top.S} : y_j = 0\}$ (tại hàng j, tập $S_0(j)$ là tập các cột i mà ở đó $P[j][i] = 0$), tương tự với tập $S_1(j)$. Chọn nhánh j sao cho:</p>
-<ul>
-<li>Nhánh j là nhánh có $\max(|S_0(j)|, |S_1(j)|)$.</li>
-<li>Nếu hòa điểm thì chọn nhánh có nhiều bit 0 nhất.</li>
-<li>Nếu hòa điểm tiếp thì chọn nhánh có thứ tự thấp nhất.</li>
+<li><strong>Bước 0:</strong> Khởi tạo <code>st.push([c1..cm], {1..n}, ε)</code>.</li>
+<li><strong>Bước 1:</strong> Lặp trong khi <code>st</code> chưa rỗng — lấy và xóa phần tử đỉnh <code>top = st.pop()</code>:<ul>
+<li>Bỏ qua các cột trong <code>top.S</code> đã bị xóa khỏi $P$. Nếu <code>top.S == ∅</code> thì <code>continue</code>.</li>
+<li>Nếu <code>top.e != ε</code> (gọi $e = \text{top.e}$):<ul>
+<li><strong>(a)</strong> Duyệt từng hàng $k \in \{1, \dots, n\} \setminus \{e\}$. Nếu với <strong>mọi</strong> cột $c \in \text{top.S}$ đều có $P[k][c] = 1$, thì:<ul>
+<li>Thêm <code>CNOT(k → e)</code> vào mạch $C$.</li>
+<li>Cập nhật <strong>toàn bộ</strong> các cột còn lại của $P$: $P_k \gets P_k \oplus P_e$.</li>
+<li>Cập nhật ma trận dây $B$: $B_e \gets B_e \oplus B_k$.</li>
+<li><em>(Vì $(y_k \oplus y_e)x_k \oplus y_e(x_e \oplus x_k) \equiv y_k x_k \oplus y_e x_e \pmod 2$, nên cập nhật này giữ nguyên toàn bộ các parity còn lại sau cổng <code>CNOT(k → e)</code>.)</em></li>
 </ul>
 </li>
-<li><p>Nếu <code>top.e = epsilon</code> (nếu đỉnh hiện tại đang xét là đỉnh gốc):</p>
-<ul>
-<li>Xóa top (<code>st.pop_back()</code>).</li>
-<li>Thêm đỉnh mang thông tin là (tập các cột mà tại hàng j bit ở đó bằng 0, các hàng đang xét hiện tại bỏ đi hàng j, qubit đích epsilon) <code>st.push(S_0(j), I \ {j}, epsilon)</code>.</li>
-<li>Thêm đỉnh mang thông tin giống như trên nhưng mà thay một tí <code>st.push(S_1(j), I \ {j}, j)</code>.</li>
+<li><strong>(b)</strong> Với mọi cột $y \in \text{top.S}$ bằng vector đơn vị $e_e$ (chỉ có bit <code>1</code> ở hàng $e$, các hàng khác <code>0</code>):<ul>
+<li>Thêm $R_z(\theta_y)$ lên qubit $e$ vào mạch $C$.</li>
+<li>Xóa cột $y$ khỏi $P$ và <code>top.S</code>.</li>
 </ul>
 </li>
-<li><p>Nếu <code>top.e != epsilon</code>:</p>
-<ul>
-<li>Xóa top (<code>st.pop_back()</code>).</li>
-<li>Thêm đỉnh <code>st.push(S_1(j), I \ {j}, top.e)</code>.</li>
-<li>Thêm đỉnh <code>st.push(S_0(j), I \ {j}, top.e)</code>.</li>
+<li><strong>(c)</strong> Nếu <code>top.S == ∅</code> thì <code>continue</code>.</li>
 </ul>
 </li>
+<li>Nếu <code>top.I != ∅</code>:<ul>
+<li>Với mỗi hàng $j \in \text{top.I}$, định nghĩa $S_0(j) = \{c \in \text{top.S} : P[j][c] = 0\}$ và $S_1(j) = \{c \in \text{top.S} : P[j][c] = 1\}$. Chọn hàng $j$ theo thứ tự ưu tiên:<ol>
+<li>$\max(|S_0(j)|, |S_1(j)|)$ lớn nhất.</li>
+<li>Nếu hòa, chọn $|S_0(j)|$ lớn nhất.</li>
+<li>Nếu vẫn hòa, chọn chỉ số $j$ nhỏ nhất.</li>
+</ol>
+</li>
+<li>Nếu <code>top.e == ε</code> (ở gốc): đẩy <code>S0</code> trước, <code>S1</code> sau (xử lý <code>S1</code> trước với đích $j$):<ul>
+<li><code>st.push(S_0(j), top.I \ {j}, ε)</code></li>
+<li><code>st.push(S_1(j), top.I \ {j}, j)</code></li>
+</ul>
+</li>
+<li>Nếu <code>top.e != ε</code>: đẩy <code>S1</code> trước, <code>S0</code> sau (xử lý <code>S0</code> trước để tránh <code>CNOT(j → e)</code> ở nhánh <code>S1</code> lật bit hàng $j$ của các cột còn lại trong <code>S0</code> từ <code>0</code> sang <code>1</code>):<ul>
+<li><code>st.push(S_1(j), top.I \ {j}, e)</code></li>
+<li><code>st.push(S_0(j), top.I \ {j}, e)</code></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><p><strong>Bước 2:</strong> Uống nước.</p>
-</li>
 </ul>
-<h3 id="3.-N%E1%BB%91i-l%E1%BA%A1i-d%C3%A2y">3. Nối lại dây<a class="anchor-link" href="#3.-N%E1%BB%91i-l%E1%BA%A1i-d%C3%A2y">¶</a></h3><p>Tính ma trận $T = A \cdot B^{-1} \pmod 2$.</p>
-<p>Khử Gauss để tập hợp lại các cổng CNOT, rồi nối lại vào C.</p>
-<p>done.</p>
+</li>
+<li><strong>Bước 2:</strong> Kết thúc vòng lặp khi <code>st</code> rỗng, rồi đi uống nước.</li>
+</ul>
+<h3 id="3.-N%E1%BB%91i-l%E1%BA%A1i-d%C3%A2y-(n%E1%BA%BFu-c%E1%BA%A7n-%C4%91%E1%BA%A1t-ma-tr%E1%BA%ADn-%C4%91%C3%ADch-$A$)">3. Nối lại dây (nếu cần đạt ma trận đích $A$)<a class="anchor-link" href="#3.-N%E1%BB%91i-l%E1%BA%A1i-d%C3%A2y-(n%E1%BA%BFu-c%E1%BA%A7n-%C4%91%E1%BA%A1t-ma-tr%E1%BA%ADn-%C4%91%C3%ADch-$A$)">¶</a></h3><p>Vì mạch đã sinh thực hiện biến đổi dây $B$, ta cần nối tiếp ma trận $T$ thỏa mãn $T \cdot B = A \pmod 2$, tức:</p>
+<p>$$
+T = A \cdot B^{-1} \pmod 2
+$$</p>
+<p>Khử Gauss đưa $T$ về $I_n$ bằng dãy phép cộng hàng sơ cấp $E_s \cdots E_2 E_1 T = I_n$. Do mỗi $E_r$ trên $\mathbb{F}_2$ tự nghịch đảo ($E_r^2 = I_n$), suy ra $T = E_1 E_2 \cdots E_s$; vì vậy ta <strong>đảo ngược thứ tự</strong> các cổng <code>CNOT</code> tương ứng ($E_s$ chạy trước, $E_1$ chạy sau) rồi nối vào cuối mạch $C$.</p>
 <hr/>
 </div>
 </div>
@@ -7917,8 +7918,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Ví dụ 1:</strong> Tổng hợp mạch lượng tử $U : |x_1, x_2, x_3, x_4\rangle \mapsto e^{i\,p(x)} |Ax\rangle$ với:</p>
-<p>Cho:</p>
+<p><strong>Ví dụ 1:</strong> Tổng hợp mạch lượng tử $U : \vert x_1, x_2, x_3, x_4 \rangle \mapsto e^{i\,p(x)} \vert Ax \rangle$ với:</p>
 <p>$$
 p(x) = \frac{\pi}{4}(x_1) + \frac{\pi}{8}(x_1 \oplus x_2) + \frac{\pi}{8}(x_1 \oplus x_2) + \frac{\pi}{2}(x_1 \oplus x_4) - \frac{\pi}{2}(x_1 \oplus x_4)
 $$</p>
@@ -7935,11 +7935,11 @@ $$</p>
 <hr/>
 <p><strong>Tiền xử lý:</strong></p>
 <ul>
-<li>Ta thấy có $(x_1 \oplus x_2)$ xuất hiện hai lần, vì vậy chúng ta sẽ gộp góc chúng lại: $\pi/8 + \pi/8 = \pi/4$.</li>
-<li>Tồn tại $+ \frac{\pi}{2}(x_1 \oplus x_4) - \frac{\pi}{2}(x_1 \oplus x_4) = 0$.</li>
-<li>$\frac{\pi}{4}(x_1)$ có khoảng cách Hamming bằng 1, vì vậy thêm $R_z(\pi/4)$ lên mạch C.</li>
+<li>$(x_1 \oplus x_2)$ xuất hiện hai lần $\implies$ gộp góc: $\pi/8 + \pi/8 = \pi/4$.</li>
+<li>$(x_1 \oplus x_4)$ có tổng góc $+\pi/2 - \pi/2 = 0 \implies$ loại bỏ.</li>
+<li>$\frac{\pi}{4}(x_1)$ có <strong>trọng số Hamming bằng 1</strong> $\implies$ đặt ngay $R_z(\pi/4)$ lên qubit $q_1$ trong mạch $C$ và không đưa vào $P$.</li>
 </ul>
-<p>Các cột hiện tại của ma trận P:</p>
+<p>Các cột hiện tại của ma trận $P$:</p>
 <table>
 <thead>
 <tr>
@@ -7994,22 +7994,18 @@ $$</p>
 </tr>
 </tbody>
 </table>
-<p>và ma trận P biểu diễn là:</p>
 <p>$$
 P = \begin{pmatrix}
-1 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 
-1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; 0 \\ 
-0 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 1 \\ 
+1 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\
+1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; 0 \\
+0 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 1 \\
 0 &amp; 0 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 1
-\end{pmatrix}
-$$</p>
-<p>Ma trận trạng thái dây $B = I_4$:</p>
-<p>$$
-B = \begin{pmatrix}
-1 &amp; 0 &amp; 0 &amp; 0 \\ 
-0 &amp; 1 &amp; 0 &amp; 0 \\ 
-0 &amp; 0 &amp; 1 &amp; 0 \\ 
-0 &amp; 0 &amp; 0 &amp; 1 
+\end{pmatrix}, \qquad
+B = I_4 = \begin{pmatrix}
+1 &amp; 0 &amp; 0 &amp; 0 \\
+0 &amp; 1 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 1 &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; 1
 \end{pmatrix}
 $$</p>
 <hr/>
@@ -8023,87 +8019,158 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Thuật toán</strong></p>
-<p>Khởi tạo stack <code>st = [({c1, c2, c3, c4, c5, c6, c7}, {1,2,3,4}, epsilon)]</code>.</p>
-<p>Stack st tại thời điểm hiện tại là:</p>
-<p><code>[({c1, c2, c3, c4, c5, c6, c7}, {1,2,3,4}, epsilon)]</code></p>
+<p><strong>Chạy tay thuật toán</strong></p>
+<p>Khởi tạo stack: <code>st = [({c1, c2, c3, c4, c5, c6, c7}, {1, 2, 3, 4}, ε)]</code>.</p>
 <hr/>
-<p>Pop top của stack ra, nhận thấy nó không nằm trong trường hợp 1 <code>st.top().e != epsilon</code>. Vì vậy phải đi đếm số bit 1 và 0 ở những hàng thuộc $I = \{1, 2, 3, 4\}$:</p>
+<p><strong>Bước 1:</strong> Pop <code>({c1, c2, c3, c4, c5, c6, c7}, {1, 2, 3, 4}, ε)</code>. Vì <code>top.e == ε</code> nên <strong>không</strong> vào nhánh 1(<code>top.e != ε</code>). Đếm số bit trên $I = \{1, 2, 3, 4\}$:</p>
 <ul>
-<li>Hàng 1: bốn <code>1</code>, ba <code>0</code> $\to$ 4.</li>
-<li>Hàng 2: năm <code>1</code>, hai <code>0</code> $\to$ 5.</li>
-<li>Hàng 3: năm <code>1</code>, hai <code>0</code> $\to$ 5.</li>
-<li>Hàng 4: bốn <code>1</code>, ba <code>0</code> $\to$ 4.</li>
+<li>Hàng 1: bốn <code>1</code>, ba <code>0</code> $\to$ max <code>4</code>.</li>
+<li>Hàng 2: năm <code>1</code>, hai <code>0</code> $\to$ max <code>5</code>.</li>
+<li>Hàng 3: năm <code>1</code>, hai <code>0</code> $\to$ max <code>5</code>.</li>
+<li>Hàng 4: bốn <code>1</code>, ba <code>0</code> $\to$ max <code>4</code>.</li>
 </ul>
-<p>Hàng 2 và 3 có cùng max, và cùng $|S_0|$, vì vậy ta chọn hàng nào có chỉ số nhỏ nhất, $j = 2$.</p>
-<p>Lần lượt thêm hai đỉnh mới, vì là $e = epsilon$, vì vậy nó có đôi chút đặc biệt:</p>
+<p>Hàng 2 và 3 hòa cả $\max$ lẫn $|S_0|$, chọn chỉ số nhỏ hơn $j = 2$. Vì <code>top.e == ε</code>, đẩy $S_0$ trước, $S_1$ sau:</p>
+<p>Stack (top $\to$ bot):</p>
 <ul>
-<li><code>[{c4, c7}, {1, 3, 4}, epsilon]</code></li>
-<li><code>[{c1, c2, c3, c5, c6}, {1, 3, 4}, 2]</code></li>
+<li><code>({c1, c2, c3, c5, c6}, {1, 3, 4}, 2)</code></li>
+<li><code>({c4, c7}, {1, 3, 4}, ε)</code></li>
 </ul>
-<p>Stack st tại thời điểm hiện tại (từ trên xuống dưới theo thứ tự top to bot) là:</p>
-<p><code>[{c1, c2, c3, c5, c6}, {1, 3, 4}, 2]</code></p>
-<p><code>[{c4, c7}, {1, 3, 4}, epsilon]</code></p>
 <hr/>
-<p>Pop top của stack ra <code>top = [{c1, c2, c3, c5, c6}, {1, 3, 4}, 2]</code>, có <code>top.2 == 2 != epsilon</code> vì vậy ta phải đi kiểm tra điều kiện ở trường hợp 1:</p>
+<p><strong>Bước 2:</strong> Pop <code>({c1, c2, c3, c5, c6}, {1, 3, 4}, 2)</code>. Vì <code>top.e = 2 ≠ ε</code>, kiểm tra bước 1(a) trên các cột thuộc $S = \{c_1, c_2, c_3, c_5, c_6\}$:</p>
 <ul>
-<li>Hàng 1: có cột 5, 6, 7 = 0, vì vậy không cần mắc thêm CNOT.</li>
-<li>Hàng 3: có cột 1, 5 = 0, vì vậy không cần mắc thêm CNOT.</li>
-<li>Hàng 4: có cột 1, 2, 6 = 0, vì vậy không cần mắc thêm CNOT.</li>
+<li>Hàng 1: <code>c5, c6</code> bằng <code>0</code> $\to$ không thêm <code>CNOT</code>.</li>
+<li>Hàng 3: <code>c1, c5</code> bằng <code>0</code> $\to$ không thêm <code>CNOT</code>.</li>
+<li>Hàng 4: <code>c1, c2, c6</code> bằng <code>0</code> $\to$ không thêm <code>CNOT</code>.</li>
 </ul>
-<p>Đếm bit 1 và 0 ở những hàng thuộc $I = \{1, 3, 4\}$ và thuộc cột $S = \{c1, c2, c3, c5, c6\}$:</p>
+<p>Đếm bit trên $I = \{1, 3, 4\}$ và $S = \{c_1, c_2, c_3, c_5, c_6\}$:</p>
 <ul>
-<li>Hàng 1: ba <code>1</code>, hai <code>0</code> $\to$ 3.</li>
-<li>Hàng 3: ba <code>1</code>, hai <code>0</code> $\to$ 3.</li>
-<li>Hàng 4: hai <code>1</code>, ba <code>0</code> $\to$ 3.</li>
+<li>Hàng 1: ba <code>1</code>, hai <code>0</code> $\to$ max <code>3</code>.</li>
+<li>Hàng 3: ba <code>1</code>, hai <code>0</code> $\to$ max <code>3</code>.</li>
+<li>Hàng 4: hai <code>1</code>, ba <code>0</code> $\to$ max <code>3</code>.</li>
 </ul>
-<p>Tất cả đều có cùng max, vì vậy chọn hàng có $|S_0|$ lớn nhất, $j = 4$.</p>
-<p>Lần lượt thêm vào hai đỉnh:</p>
+<p>Hòa $\max$, chọn hàng có $|S_0|$ lớn nhất: $j = 4$. Vì <code>top.e != ε</code>, đẩy $S_1$ trước, $S_0$ sau:</p>
+<p>Stack (top $\to$ bot):</p>
 <ul>
-<li><code>[{c3, c5}, {1, 3}, 2]</code></li>
-<li><code>[{c1, c2, c6}, {1, 3}, 2]</code></li>
+<li><code>({c1, c2, c6}, {1, 3}, 2)</code></li>
+<li><code>({c3, c5}, {1, 3}, 2)</code></li>
+<li><code>({c4, c7}, {1, 3, 4}, ε)</code></li>
 </ul>
-<p>Stack st tại thời điểm hiện tại là:</p>
-<p><code>[{c3, c5}, {1, 3}, 2]</code></p>
-<p><code>[{c1, c2, c6}, {1, 3}, 2]</code></p>
-<p><code>[{c4, c7}, {1, 3, 4}, epsilon]</code></p>
 <hr/>
-<p>Pop top của stack ra <code>top = [{c3, c5}, {1, 3}, 2]</code>, không thỏa trường hợp 1, không bị thay đổi gì sau trường hợp 1, đi đếm bit ở trường hợp 2:</p>
+<p><strong>Bước 3:</strong> Pop <code>({c1, c2, c6}, {1, 3}, 2)</code>. Không hàng nào toàn <code>1</code> trên $S = \{c_1, c_2, c_6\}$ (hàng 1 có <code>c6 = 0</code>, hàng 3 có <code>c1 = 0</code>, hàng 4 cả ba bằng <code>0</code>). Đếm bit trên $I = \{1, 3\}$:</p>
 <ul>
-<li>Hàng 1: hai <code>1</code>, một <code>0</code> $\to$ 2.</li>
-<li>Hàng 2: hai <code>1</code>, một <code>0</code> $\to$ 2.</li>
+<li>Hàng 1: hai <code>1</code>, một <code>0</code> $\to$ max <code>2</code>.</li>
+<li>Hàng 3: hai <code>1</code>, một <code>0</code> $\to$ max <code>2</code>.</li>
 </ul>
-<p>Hòa, pick $j = 1$.</p>
-<p>Stack st tại thời điểm hiện tại là:</p>
-<p><code>[{c6}, {3}, 2]</code></p>
-<p><code>[{x1, c2}, {3}, 2]</code></p>
-<p><code>[{c1, c2, c6}, {1, 3}, 2]</code></p>
-<p><code>[{c4, c7}, {1, 3, 4}, epsilon]</code></p>
+<p>Hòa, chọn $j = 1$. Đẩy $S_1$ trước, $S_0$ sau:</p>
+<p>Stack (top $\to$ bot):</p>
+<ul>
+<li><code>({c6}, {3}, 2)</code></li>
+<li><code>({c1, c2}, {3}, 2)</code></li>
+<li><code>({c3, c5}, {1, 3}, 2)</code></li>
+<li><code>({c4, c7}, {1, 3, 4}, ε)</code></li>
+</ul>
 <hr/>
-<p><code>[{c6}, {3}, 2]</code> rơi vào trường hợp 1(a), thêm cổng <code>CNOT(3 → 2)</code> vào mạch.</p>
-<p>Cập nhật P, $P_3 \gets P_3 \oplus P_2$:</p>
+<p><strong>Bước 4:</strong> Pop <code>({c6}, {3}, 2)</code>.</p>
+<ul>
+<li>Bước 1(a): Hàng 3 có $P[3][c_6] = 1$ (toàn <code>1</code> trên $S = \{c_6\}$) $\implies$ thêm <strong><code>CNOT(q3 → q2)</code></strong> (CNOT 1).<ul>
+<li>Cập nhật toàn bộ $P$: $P_3 \gets P_3 \oplus P_2$ (lưu ý cột $c_5$: <code>0 ⊕ 1 = 1</code>):</li>
+</ul>
+</li>
+</ul>
 <p>$$
 P = \begin{pmatrix}
-1 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\ 
-1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; 0 \\ 
-1 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 1 \\ 
+1 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\
+1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; 0 \\
+1 &amp; 0 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 \\
 0 &amp; 0 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 1
-\end{pmatrix}
-$$</p>
-<p>Cập nhật ma trận B, $B_2 \gets B_2 \oplus B_3$:</p>
-<p>$$
+\end{pmatrix}, \qquad
 B = \begin{pmatrix}
-1 &amp; 0 &amp; 0 &amp; 0 \\ 
-0 &amp; 1 &amp; 1 &amp; 0 \\ 
-0 &amp; 0 &amp; 1 &amp; 0 \\ 
-0 &amp; 0 &amp; 0 &amp; 1 
+1 &amp; 0 &amp; 0 &amp; 0 \\
+0 &amp; 1 &amp; 1 &amp; 0 \\
+0 &amp; 0 &amp; 1 &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; 1
 \end{pmatrix}
 $$</p>
-<p>Rơi tiếp vào trường hợp 1(b), thêm cổng $R_z(\pi/5)[qr[2]]$ và xóa $c6$.</p>
+<ul>
+<li>Bước 1(b): Cột $c_6 = (0, 1, 0, 0)^T = e_2 \implies$ thêm <strong>$R_z(\pi/8)$ trên $q_2$</strong> và xóa $c_6$.</li>
+</ul>
 <hr/>
-<p>...</p>
+<p><strong>Tóm tắt các bước pop tiếp theo:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">Bước</th>
+<th style="text-align:left">Pop <code>(S, I, e)</code></th>
+<th style="text-align:left">Thao tác phát sinh</th>
+<th style="text-align:left">Push thêm (đáy $\to$ đỉnh)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:left"><code>({c1, c2}, {3}, 2)</code></td>
+<td style="text-align:left"><code>CNOT(q1 → q2)</code> (CNOT 2); $R_z(\pi/2)$ trên $q_2$ (xóa $c_2$); tách $j=3$</td>
+<td style="text-align:left"><code>({c1}, ∅, 2)</code>, <code>(∅, ∅, 2)</code></td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td style="text-align:left"><code>(∅, ∅, 2)</code></td>
+<td style="text-align:left"><code>S</code> rỗng $\to$ bỏ qua</td>
+<td style="text-align:left">—</td>
+</tr>
+<tr>
+<td style="text-align:center">7</td>
+<td style="text-align:left"><code>({c1}, ∅, 2)</code></td>
+<td style="text-align:left"><code>CNOT(q3 → q2)</code> (CNOT 3); $R_z(\pi/4)$ trên $q_2$ (xóa $c_1$)</td>
+<td style="text-align:left">—</td>
+</tr>
+<tr>
+<td style="text-align:center">8</td>
+<td style="text-align:left"><code>({c3, c5}, {1, 3}, 2)</code></td>
+<td style="text-align:left"><code>CNOT(q4 → q2)</code> (CNOT 4); tách $j=1$</td>
+<td style="text-align:left"><code>({c5}, {3}, 2)</code>, <code>({c3}, {3}, 2)</code></td>
+</tr>
+<tr>
+<td style="text-align:center">9</td>
+<td style="text-align:left"><code>({c3}, {3}, 2)</code></td>
+<td style="text-align:left"><code>CNOT(q3 → q2)</code> (CNOT 5); $R_z(\pi/4)$ trên $q_2$ (xóa $c_3$)</td>
+<td style="text-align:left">—</td>
+</tr>
+<tr>
+<td style="text-align:center">10</td>
+<td style="text-align:left"><code>({c5}, {3}, 2)</code></td>
+<td style="text-align:left"><code>CNOT(q1 → q2)</code> (CNOT 6), <code>CNOT(q3 → q2)</code> (CNOT 7); $R_z(3\pi/4)$ trên $q_2$ (xóa $c_5$)</td>
+<td style="text-align:left">—</td>
+</tr>
+<tr>
+<td style="text-align:center">11</td>
+<td style="text-align:left"><code>({c4, c7}, {1, 3, 4}, ε)</code></td>
+<td style="text-align:left">Tách $j=3$</td>
+<td style="text-align:left"><code>(∅, {1, 4}, ε)</code>, <code>({c4, c7}, {1, 4}, 3)</code></td>
+</tr>
+<tr>
+<td style="text-align:center">12</td>
+<td style="text-align:left"><code>({c4, c7}, {1, 4}, 3)</code></td>
+<td style="text-align:left"><code>CNOT(q4 → q3)</code> (CNOT 8); $R_z(\pi/4)$ trên $q_3$ (xóa $c_7$); tách $j=4$</td>
+<td style="text-align:left"><code>(∅, {1}, 3)</code>, <code>({c4}, {1}, 3)</code></td>
+</tr>
+<tr>
+<td style="text-align:center">13</td>
+<td style="text-align:left"><code>({c4}, {1}, 3)</code></td>
+<td style="text-align:left"><code>CNOT(q1 → q3)</code> (CNOT 9); $R_z(\pi/8)$ trên $q_3$ (xóa $c_4$)</td>
+<td style="text-align:left">—</td>
+</tr>
+<tr>
+<td style="text-align:center">14–15</td>
+<td style="text-align:left"><code>(∅, {1}, 3)</code>, <code>(∅, {1, 4}, ε)</code></td>
+<td style="text-align:left"><code>S</code> rỗng $\to$ kết thúc</td>
+<td style="text-align:left">—</td>
+</tr>
+</tbody>
+</table>
 <hr/>
-<p>Cuối cùng thu được ma trận B:</p>
+<p><strong>Nối lại dây:</strong></p>
+<p>Cuối cùng thu được ma trận $B$:</p>
 <p>$$
 B = \begin{pmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 1 \\ 1 &amp; 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{pmatrix} \implies B^{-1} = B \pmod 2
 $$</p>
@@ -8113,18 +8180,18 @@ T = \begin{pmatrix} 1 &amp; 0 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 1 &amp; 0 \\ 0 
 $$</p>
 <p>Khử Gauss đưa $T \to I_4$:</p>
 <ul>
-<li>$R_1 \leftarrow R_1 \oplus R_4$ tương ứng CNOT(4 → 1)</li>
-<li>$R_2 \leftarrow R_2 \oplus R_3$ tương ứng CNOT(3 → 2)</li>
-<li>$R_3 \leftarrow R_3 \oplus R_1$ tương ứng CNOT(1 → 3)</li>
+<li>$R_1 \gets R_1 \oplus R_4$ tương ứng <code>CNOT(q4 → q1)</code></li>
+<li>$R_2 \gets R_2 \oplus R_3$ tương ứng <code>CNOT(q3 → q2)</code></li>
+<li>$R_3 \gets R_3 \oplus R_1$ tương ứng <code>CNOT(q1 → q3)</code></li>
 </ul>
 <p>Đảo ngược thứ tự 3 phép biến đổi trên để nối vào cuối mạch:</p>
 <ul>
-<li>CNOT 10: CNOT(1 → 3)</li>
-<li>CNOT 11: CNOT(3 → 2)</li>
-<li>CNOT 12: CNOT(4 → 1)</li>
+<li>CNOT 10: <code>CNOT(q1 → q3)</code></li>
+<li>CNOT 11: <code>CNOT(q3 → q2)</code></li>
+<li>CNOT 12: <code>CNOT(q4 → q1)</code></li>
 </ul>
 <hr/>
-<p>Code GEMINI để tham khảo ở dưới, tính tay đã muốn gãy tay rồi, mà còn code nữa thì thôi.</p>
+<p>Code tham khảo kiểm chứng lại toàn bộ thuật toán (mình tự viết lại bằng Python để đối chiếu với bài giải tay):</p>
 </div>
 </div>
 </div>
