@@ -47,8 +47,8 @@ Các chủ đề được sắp xếp theo thứ tự tôi đề xuất, vì nó
 ### C - Encoding & Đo lường
 12. **Pauli Synthesis & Ordering (CNOT-ladder, Pauli Networks)** *(Mục 7)* - Biến $e^{-i\theta P}$ thành mạch tối ưu `CX`.
    * *Appendix a:* **Gray-Synth** - $CNOT + \{R_z\}$, all-to-all.
-   * *Appendix b:* **Paulihedral** - $CNOT + $\{R_x, R_y, R_z\}$$, $G = (V, E)$.
-   * *Appendix c:* **Rustiq** $CNOT + $\{R_x, R_y, R_z\}$$, all-to-all.
+   * *Appendix b:* **Paulihedral** - $CNOT + $\{R_x, R_y, R_z\}$, $G = (V, E)$.
+   * *Appendix c:* **Rustiq** $CNOT + $\{R_x, R_y, R_z\}$, all-to-all.
 13. **Pauli Grouping (QWC / FC) & Classical Shadows** *(Mục 7)* - Giảm số mạch phải đo khi tính kỳ vọng $\langle H \rangle$.
 14. **Đo hàm tương quan thời gian (Loschmidt Echo, Green's functions, OTOC)** *(Mục 7)* - Đại lượng vật lý chuẩn để đánh giá chất lượng mô phỏng.
 15. **Boson-to-Qubit Encodings (Unary, Binary, Gray code)** *(Mục 7)* - *(Thực hành ngay với **Mô hình Jaynes–Cummings**)*.
