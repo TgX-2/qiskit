@@ -4,7 +4,7 @@
 
 Mạch, thuật toán, kỹ thuật, tối ưu.
 
-[Xem trang web](https://tgx-2.github.io/qiskit) · [Notebook](./ipynp) · [Mã Python](./code)
+[Xem trang web](https://tgx-2.github.io/qiskit) · [Notebook](./ipynb) · [Mã Python](./code)
 
 </div>
 
@@ -45,11 +45,11 @@ Các chủ đề được sắp xếp theo thứ tự tôi đề xuất, vì nó
 11. **Iterative QPE (Kitaev)** *(Mục 4)* - Tiết kiệm qubit đếm khi chạy trên máy NISQ.
 
 ### C - Encoding & Đo lường
-12. **Pauli Synthesis & Ordering (CNOT-ladder, Pauli Networks)** *(Mục 7)* - Biến $e^{-i\theta P}$ thành mạch tối ưu `CX`.
+12. **Pauli Synthesis & Ordering (CNOT-ladder, Pauli Networks)** *(Mục 7)* - Tối ưu cổng `CX` trong mạch $U = \prod_k e^{-i\theta_k P_k \ P_k = \{X, Y, Z, I\}^{\otimes n}$.
    * *Appendix a:* **Gray-Synth** - $CNOT + \{R_z\}$, all-to-all.
    * *Appendix b:* **Paulihedral** - $CNOT + $\{R_x, R_y, R_z\}$, $G = (V, E)$.
    * *Appendix c:* **Rustiq** $CNOT + $\{R_x, R_y, R_z\}$, all-to-all.
-13. **Pauli Grouping (QWC / FC) & Classical Shadows** *(Mục 7)* - Giảm số mạch phải đo khi tính kỳ vọng $\langle H \rangle$.
+13. **Pauli Grouping (QWC / FC) & Classical Shadows** *(Mục 7)* - Tối ưu cổng `CX` trong mạch $U = \prod_k e^{-i\theta_k P_k \ P_k = \{X, Y, Z, I\}^{\otimes n}$ phải đo khi tính kỳ vọng $\langle H \rangle$.
 14. **Đo hàm tương quan thời gian (Loschmidt Echo, Green's functions, OTOC)** *(Mục 7)* - Đại lượng vật lý chuẩn để đánh giá chất lượng mô phỏng.
 15. **Boson-to-Qubit Encodings (Unary, Binary, Gray code)** *(Mục 7)* - *(Thực hành ngay với **Mô hình Jaynes–Cummings**)*.
 16. **Fermion-to-Qubit Mappings (Jordan–Wigner, Parity, Bravyi–Kitaev)** *(Mục 7)* - *(Cần cho **Fermi–Hubbard**, **Phân tử $H_2$** và **SYK**)*.
