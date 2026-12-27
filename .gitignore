@@ -1,6 +1,6 @@
 .venv/
-.ppdf/
-.ssite/
+ppdf/
+ssite/
 
 /.quarto/
 **/*.quarto_ipynb
