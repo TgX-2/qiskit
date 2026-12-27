@@ -90,13 +90,6 @@
   </header>
 
   <main class="page">
-    <section class="category">
-      <h1>Study Priority Legend</h1>
-      <p class="category-description"><strong>[Study carefully]</strong>: Core topic requiring a deep understanding of the mathematics and Qiskit implementation.<br>
-      <strong>[Read carefully]</strong>: Essential foundational material.<br>
-      <strong>[Intermediate]</strong>: Useful supporting knowledge.<br>
-      <strong>[Optional]</strong>: Peripheral topic for the Hamiltonian simulation focus; read briefly or defer.</p>
-    </section>
 
     <section class="category">
       <h1>1. Advanced Quantum Physics Simulation &amp; Linear Algebra (Hamiltonian Simulation &amp; QSVT)</h1>
@@ -146,11 +139,35 @@
       <p class="category-description">Algorithms that exploit periodicity and phase interference in the frequency domain.</p>
       <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
         <tr><td class="circuit-name">Shor's Algorithm - [Intermediate]<div class="category-description">Reduce integer factoring to finding the period r of a<sup>x</sup> mod N using QPE and continued fractions.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">QPE, modular arithmetic, continued fractions.</td></tr>
-        <tr><td class="circuit-name">Quantum Counting - [Optional]<div class="category-description">Use the Grover iterate G as the unitary U in QPE to estimate the number of solutions M.</div></td><td><div class="files"><a class="file-link" href="site/quantum-counting.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynb/quantum-counting.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">QPE, iQPE, Grover's algorithm.</td></tr>
-        <tr><td class="circuit-name">Iterative QPE - [Study carefully]<div class="category-description">Save counting qubits by using one qubit and classically feeding back RZ rotations for successive phase bits.</div></td><td><div class="files"><a class="file-link" href="site/iterative-quantum-phase-estimation.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynb/iterative-quantum-phase-estimation.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Standard QPE, dynamic circuits, if_test.</td></tr>
-        <tr><td class="circuit-name">Quantum Phase Estimation - [Study carefully]<div class="category-description">Estimate θ for an eigenvalue e<sup>2πiθ</sup> using controlled-U powers and inverse QFT.</div></td><td><div class="files"><a class="file-link" href="site/quantum-phase-estimation.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynb/quantum-phase-estimation.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">QFT, inverse QFT, phase kickback, eigenvalues.</td></tr>
-        <tr><td class="circuit-name">Draper Quantum Adder - [Optional]<div class="category-description">Add integers in the phase domain using QFT and controlled-phase gates.</div></td><td><div class="files"><a class="file-link" href="site/drapper-quantum-adder.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynb/drapper-quantum-adder.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">QFT, CP gates.</td></tr>
-        <tr><td class="circuit-name">Quantum Fourier Transform &amp; Approximate QFT - [Read carefully]<div class="category-description">Transform the computational basis into the Fourier basis using H, CP, and SWAP gates.</div></td><td><div class="files"><a class="file-link" href="site/quantum-fourier-transform.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynb/quantum-fourier-transform.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">DFT, little-endian ordering in Qiskit.</td></tr>
+        
+        
+        <tr><td class="circuit-name">Quantum Counting<div class="category-description">Use the Grover iterate G as the unitary U in QPE to estimate the number of solutions M.</div></td><td><div class="files">
+          <a class="file-link" href="site/quantum-counting.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/quantum-counting.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">QPE, iQPE, Grover's algorithm.</td></tr>
+        
+        
+        <tr><td class="circuit-name">Iterative QPE<div class="category-description">Save counting qubits by using one qubit and classically feeding back RZ rotations for successive phase bits.</div></td><td><div class="files">
+          <a class="file-link" href="site/iterative-quantum-phase-estimation.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/iterative-quantum-phase-estimation.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Standard QPE, dynamic circuits, if_test.</td></tr>
+        
+        
+        <tr><td class="circuit-name">Quantum Phase Estimation<div class="category-description">Estimate θ for an eigenvalue e<sup>2πiθ</sup> using controlled-U powers and inverse QFT.</div></td><td><div class="files">
+          <a class="file-link" href="site/quantum-phase-estimation.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/quantum-phase-estimation.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">QFT, inverse QFT, phase kickback, eigenvalues.</td></tr>
+        
+        
+        <tr><td class="circuit-name">Draper Quantum Adde<div class="category-description">Add integers in the phase domain using QFT and controlled-phase gates.</div></td><td><div class="files"><a class="file-link" href="site/drapper-quantum-adder.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynb/drapper-quantum-adder.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">QFT, CP gates.</td></tr>
+        
+        
+        <tr><td class="circuit-name">Quantum Fourier Transform &amp; Approximate QFT<div class="category-description">Transform the computational basis into the Fourier basis using H, CP, and SWAP gates.</div></td><td><div class="files">
+          <a class="file-link" href="site/quantum-fourier-transform.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/quantum-fourier-transform.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">DFT, little-endian ordering in Qiskit.</td></tr>
+      
+      
       </tbody></table>
     </section>
 
@@ -158,11 +175,25 @@
       <h1>5. Amplitude Amplification &amp; Quantum Walks</h1>
       <p class="category-description">Algorithms that provide quadratic speedups for search and Monte Carlo sampling.</p>
       <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
-        <tr><td class="circuit-name">Quantum Walks - [Optional]<div class="category-description">Propagate on a graph using coin and position registers. Szegedy walks support qubitization.</div></td><td><div class="files"><a class="file-link" href="site/quantum-walk.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynb/quantum-walk.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Graph theory, multipartite Hilbert spaces, diffuser.</td></tr>
+        <tr><td class="circuit-name">Quantum Walks<div class="category-description">Propagate on a graph using coin and position registers. Szegedy walks support qubitization.</div></td><td><div class="files">
+          <a class="file-link" href="site/quantum-walk.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/quantum-walk.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Graph theory, multipartite Hilbert spaces, diffuser.</td></tr>
+        
         <tr><td class="circuit-name">Quantum Amplitude Estimation - [Optional]<div class="category-description">Estimate probability a = sin²θ with O(1/M) error using QPE or MLQAE.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Amplitude amplification, QPE.</td></tr>
         <tr><td class="circuit-name">Fixed-Point Quantum Search - [Intermediate]<div class="category-description">Remove over-rotation without knowing M using generalized phase-angle sequences; Yoder–Low–Chuang bridges directly to QSP.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Amplitude amplification, Chebyshev polynomials.</td></tr>
-        <tr><td class="circuit-name">Generalized Amplitude Amplification - [Intermediate]<div class="category-description">Extend Grover to any A operation using Q = -A S0 A† Sχ.</div></td><td><div class="files"><a class="file-link" href="site/generalized-amplitude-amplification.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynb/generalized-amplitude-amplification.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Grover's algorithm, Householder reflections.</td></tr>
-        <tr><td class="circuit-name">Grover's Search - [Intermediate]<div class="category-description">Find w satisfying f(w)=1 among N=2ⁿ elements in approximately π/4√N iterations.</div></td><td><div class="files"><a class="file-link" href="site/grover-search.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynb/grover-search.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Phase kickback, MCZ/CCX, 2D geometry.</td></tr>
+        
+        
+        <tr><td class="circuit-name">Generalized Amplitude Amplification<div class="category-description">Extend Grover to any A operation using Q = -A S0 A† Sχ.</div></td><td><div class="files">
+          <a class="file-link" href="site/generalized-amplitude-amplification.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/generalized-amplitude-amplification.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Grover's algorithm, Householder reflections.</td></tr>
+        
+        
+        <tr><td class="circuit-name">Grover's Search<div class="category-description">Find w satisfying f(w)=1 among N=2ⁿ elements in approximately π/4√N iterations.</div></td><td><div class="files">
+          <a class="file-link" href="site/grover-search.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/grover-search.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Phase kickback, MCZ/CCX, 2D geometry.</td></tr>
       </tbody></table>
     </section>
 
@@ -170,10 +201,29 @@
       <h1>6. Oracle / Black-Box Algorithms</h1>
       <p class="category-description">Foundational algorithms demonstrating quantum–classical query-complexity separations.</p>
       <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
-        <tr><td class="circuit-name">Simon Algorithm - [Intermediate]<div class="category-description">Find the hidden period s of f(x)=f(x⊕s) in O(n) queries.</div></td><td><div class="files"><a class="file-link" href="site/simon.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynb/simon.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Modulo-2 inner products, H<sup>⊗n</sup>, Gaussian elimination over F₂.</td></tr>
-        <tr><td class="circuit-name">Bernstein–Vazirani Algorithm - [Optional]<div class="category-description">Recover a hidden bit string s for f(x)=s·x mod 2 with one query.</div></td><td><div class="files"><a class="file-link" href="site/bernstein-vazirani.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynb/bernstein-vazirani.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Deutsch–Jozsa, phase kickback.</td></tr>
-        <tr><td class="circuit-name">Deutsch–Jozsa Algorithm - [Optional]<div class="category-description">Determine whether a black-box function is constant or balanced with one query.</div></td><td><div class="files"><a class="file-link" href="site/deutsch-jozsa.html">Site <span class="file-type">.html</span></a><a class="file-link" href="code/deutsch-jozsa.py">Code <span class="file-type">.py</span></a><a class="file-link" href="ipynb/deutsch-jozsa.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Deutsch algorithm, phase kickback.</td></tr>
-        <tr><td class="circuit-name">Deutsch Algorithm - [Optional]<div class="category-description">Determine whether f(0) and f(1) are equal or different with one 1-bit function call.</div></td><td><div class="files"><a class="file-link" href="site/deutsch.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynb/deutsch.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">|+⟩ and |-⟩ states, phase kickback.</td></tr>
+        <tr><td class="circuit-name">Simon Algorithm<div class="category-description">Find the hidden period s of f(x)=f(x⊕s) in O(n) queries.</div></td><td><div class="files">
+          <a class="file-link" href="site/simon.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/simon.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Modulo-2 inner products, H<sup>⊗n</sup>, Gaussian elimination over F₂.</td></tr>
+
+
+        <tr><td class="circuit-name">Bernstein–Vazirani Algorithm<div class="category-description">Recover a hidden bit string s for f(x)=s·x mod 2 with one query.</div></td><td><div class="files">
+          <a class="file-link" href="site/bernstein-vazirani.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/bernstein-vazirani.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Deutsch–Jozsa, phase kickback.</td></tr>
+
+
+        <tr><td class="circuit-name">Deutsch–Jozsa Algorithm<div class="category-description">Determine whether a black-box function is constant or balanced with one query.</div></td><td><div class="files">
+          <a class="file-link" href="site/deutsch-jozsa.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="code/deutsch-jozsa.py">Code <span class="file-type">.py</span></a>
+          <a class="file-link" href="ipynb/deutsch-jozsa.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Deutsch algorithm, phase kickback.</td></tr>
+
+
+        <tr><td class="circuit-name">Deutsch Algorithm<div class="category-description">Determine whether f(0) and f(1) are equal or different with one 1-bit function call.</div></td><td><div class="files">
+          <a class="file-link" href="site/deutsch.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/deutsch.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">|+⟩ and |-⟩ states, phase kickback.</td></tr>
       </tbody></table>
     </section>
 
@@ -181,34 +231,69 @@
       <h1>7. Circuit Techniques &amp; Hardware Transpilation</h1>
       <p class="category-description">Building blocks and tools for assembling, optimizing, and testing quantum circuits.</p>
       <table><thead><tr><th>Circuit</th><th>Files</th><th class="prerequisites-col">Prerequisites</th></tr></thead><tbody>
-        <tr><td class="circuit-name">Fermion-to-Qubit Mappings - [Study carefully]<div class="category-description">Map fermionic creation and annihilation operators to Pauli strings using Jordan–Wigner, parity, or Bravyi–Kitaev mappings.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Fermionic operators, Pauli strings.</td></tr>
-        <tr><td class="circuit-name">Boson-to-Qubit Encodings - [Intermediate]<div class="category-description">Truncate the Fock space and encode bosonic modes using unary, binary, or Gray-code representations.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Fock-space truncation, ladder operators.</td></tr>
+        <tr><td class="circuit-name">Fermion-to-Qubit Mappings<div class="category-description">Map fermionic creation and annihilation operators to Pauli strings using Jordan–Wigner, parity, or Bravyi–Kitaev mappings.</div></td><td><div class="files">
+          <a class="file-link" href="site/fermion-to-qubit-mappings.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/fermion-to-qubit-mappings.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Fermionic operators, Pauli strings.</td></tr>
         
         
-        <tr><td class="circuit-name">Pauli Synthesis &amp; Ordering - [Study carefully]<div class="category-description">Construct e<sup>-iθP</sup> and order Pauli terms to reduce neighboring CX pairs in Trotter circuits.</div></td><td><div class="files">
+        <tr><td class="circuit-name">Boson-to-Qubit Encodings<div class="category-description">Truncate the Fock space and encode bosonic modes using unary, binary, or Gray-code representations.</div></td><td><div class="files">
+          <a class="file-link" href="site/boson-to-qubit-encodings.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/boson-to-qubit-encodings.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Fock-space truncation, ladder operators.</td></tr>
+        
+        
+        <tr><td class="circuit-name">Pauli Synthesis &amp; Ordering<div class="category-description">Construct e<sup>-iθP</sup> and order Pauli terms to reduce neighboring CX pairs in Trotter circuits.</div></td><td><div class="files">
           <a class="file-link" href="site/pauli-synthesis-and-ordering.html">Site <span class="file-type">.html</span></a>
           <a class="file-link" href="ipynb/pauli-synthesis-and-ordering.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
           <td class="prerequisites">Pauli commutators, Pauli exponentials.</td></tr>
         
         
         <tr><td class="circuit-name">Quantum State Preparation - [Study carefully]<div class="category-description">Understand the gate cost of constructing V<sub>ψ</sub> to prepare |ψ⟩ from |0⟩ using isometry, adiabatic, or QET/QSVT methods.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Multi-controlled gates, adiabatic principles.</td></tr>
-        <tr><td class="circuit-name">General Unitary Decomposition - [Study carefully]<div class="category-description">Apply ZYZ, Barenco, and Toffoli decompositions to express arbitrary unitaries and controlled operations.</div></td><td><div class="files"><a class="file-link" href="site/general-uniraty-decomposition.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynb/general-uniraty-decomposition.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">2×2 matrices, Euler angles, universal gate sets.</td></tr>
-        <tr><td class="circuit-name">Reversible Computing &amp; Uncomputation - [Read carefully]<div class="category-description">Build reversible arithmetic circuits and reset ancilla qubits to |0⟩.</div></td><td><div class="files"><a class="file-link" href="site/reversible-computing-and-uncomputation.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynb/reversible-computing-and-uncomputation.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Unitary U†U=I, CX, CCX.</td></tr>
+        
+        <tr><td class="circuit-name">General Unitary Decomposition<div class="category-description">Apply ZYZ, Barenco, and Toffoli decompositions to express arbitrary unitaries and controlled operations.</div></td><td><div class="files">
+          <a class="file-link" href="site/general-uniraty-decomposition.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/general-uniraty-decomposition.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">2×2 matrices, Euler angles, universal gate sets.</td></tr>
+        
+        
+        <tr><td class="circuit-name">Reversible Computing &amp; Uncomputation<div class="category-description">Build reversible arithmetic circuits and reset ancilla qubits to |0⟩.</div></td><td><div class="files">
+          <a class="file-link" href="site/reversible-computing-and-uncomputation.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/reversible-computing-and-uncomputation.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Unitary U†U=I, CX, CCX.</td></tr>
+        
+        
         <tr><td class="circuit-name">Dynamic Circuits &amp; Mid-Circuit Measurement - [Intermediate]<div class="category-description">Measure selected qubits mid-circuit and branch subsequent gates using if_test.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Partial measurement, ClassicalRegister.</td></tr>
-        <tr><td class="circuit-name">Transpilation &amp; Benchmark A/B - [Study carefully]<div class="category-description">Map logical circuits to chip topology, optimize depth, and measure fidelity on FakeBackendV2.</div></td><td><div class="files"><a class="file-link" href="site/benchmark-a-b.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynb/benchmark-a-b.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Basis gates, circuit depth, state_fidelity.</td></tr>
         
         
-        <tr><td class="circuit-name">Pauli Grouping &amp; Classical Shadows - [Study carefully]<div class="category-description">Group commuting Pauli terms and use randomized measurements to reduce the number of circuits needed for &lt;H&gt;.</div></td><td><div class="files">
-          <a class="file-link" href="site/pauli-grouping-and-classical-shadows.html">Site</a>
-          <a class="file-link" href="">Jupyter</a></div></td>
+        <tr><td class="circuit-name">Transpilation &amp; Benchmark A/B<div class="category-description">Map logical circuits to chip topology, optimize depth, and measure fidelity on FakeBackendV2.</div></td><td><div class="files">
+          <a class="file-link" href="site/benchmark-a-b.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/benchmark-a-b.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Basis gates, circuit depth, state_fidelity.</td></tr>
+        
+        
+        <tr><td class="circuit-name">Pauli Grouping &amp; Classical Shadows<div class="category-description">Group commuting Pauli terms and use randomized measurements to reduce the number of circuits needed for &lt;H&gt;.</div></td><td><div class="files">
+          <a class="file-link" href="site/pauli-grouping-and-classical-shadows.html">Site  <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/pauli-grouping-and-classical-shadows.ipynb">Jupyter  <span class="file-type">.ipynb</span></a></div></td>
           <td class="prerequisites">Pauli commutators, randomized measurements.</td></tr>
         
         
-        <tr><td class="circuit-name">Loschmidt Echo, Green's Functions &amp; OTOC - [Study carefully]<div class="category-description">Extend the Hadamard test to measure dynamical observables for physical-simulation benchmarks.</div></td><td><div class="files"><a class="file-link" href="">Site</a><a class="file-link" href="">Code</a><a class="file-link" href="">Jupyter</a></div></td><td class="prerequisites">Hadamard test, e<sup>-iHt</sup> evolution.</td></tr>
+        <tr><td class="circuit-name">Loschmidt Echo, Green's Functions &amp; OTOC<div class="category-description">Extend the Hadamard test to measure dynamical observables for physical-simulation benchmarks.</div></td><td><div class="files">
+          <a class="file-link" href="site/loschmidt-echo-greens-functions-and-otoc.html">Site  <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/loschmidt-echo-greens-functions-and-otoc.ipynb">Jupyter  <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Hadamard test, e<sup>-iHt</sup> evolution.</td></tr>
         
         
-        <tr><td class="circuit-name">SWAP Test &amp; Hadamard Test - [Study carefully]<div class="category-description">Use one ancilla to estimate |⟨ψ|φ⟩|² or &lt;ψ|U|ψ&gt;.</div></td><td><div class="files"><a class="file-link" href="site/hadamard-test-and-swap-test.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynb/hadamard-test-and-swap-test.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">CSWAP, controlled U, measurement probabilities.</td></tr>
-        <tr><td class="circuit-name">Phase Kickback - [Read carefully]<div class="category-description">Transfer an eigenvalue e<sup>2πiθ</sup> from the target register into the relative phase of a control qubit.</div></td><td><div class="files"><a class="file-link" href="site/phase-kickback.html">Site <span class="file-type">.html</span></a><a class="file-link" href="ipynb/phase-kickback.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td><td class="prerequisites">Tensor products, controlled gates.</td></tr>
+        <tr><td class="circuit-name">SWAP Test &amp; Hadamard Test<div class="category-description">Use one ancilla to estimate |⟨ψ|φ⟩|² or &lt;ψ|U|ψ&gt;.</div></td><td><div class="files">
+          <a class="file-link" href="site/hadamard-test-and-swap-test.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/hadamard-test-and-swap-test.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">CSWAP, controlled U, measurement probabilities.</td></tr>
+
+
+        <tr><td class="circuit-name">Phase Kickback<div class="category-description">Transfer an eigenvalue e<sup>2πiθ</sup> from the target register into the relative phase of a control qubit.</div></td><td><div class="files">
+          <a class="file-link" href="site/phase-kickback.html">Site <span class="file-type">.html</span></a>
+          <a class="file-link" href="ipynb/phase-kickback.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
+          <td class="prerequisites">Tensor products, controlled gates.</td></tr>
       </tbody></table>
     </section>
 
@@ -247,11 +332,15 @@
           <a class="file-link" href="code/gray-synth.py">Code <span class="file-type">.py</span></a>
           <a class="file-link" href="ipynb/gray-synth.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
           <td class="prerequisites">Pauli Synthesis and Ordering.</td></tr>
+
+
         <tr><td class="circuit-name">Paulihedral</td><td><div class="files">
           <a class="file-link" href="site/paulihedral.html">Site <span class="file-type">.html</span></a>
           <a class="file-link" href="ipynb/paulihedral.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
           <td class="prerequisites">Pauli Synthesis and Ordering (Pauli Ordering and Canceling).</td></tr>
         <tr><td class="circuit-name">Rustiq</td><td><div class="files">
+
+
           <a class="file-link" href="site/rustiq.html">Site <span class="file-type">.html</span></a>
           <a class="file-link" href="ipynb/rustiq.ipynb">Jupyter <span class="file-type">.ipynb</span></a></div></td>
           <td class="prerequisites">Paulihedral, Pauli Synthesis and Ordering.</td></tr>
