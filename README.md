@@ -46,14 +46,14 @@ Các chủ đề được sắp xếp theo thứ tự tôi đề xuất, vì nó
 
 ### C - Encoding & Đo lường
 12. **Pauli Synthesis & Ordering (CNOT-ladder, Pauli Networks)** *(Mục 7)* - Tối ưu cổng `CX` trong mạch $U = \prod_k e^{-i\theta_k P_k} \, P_k = \{X, Y, Z, I\}^{\otimes n}$ .
-   * *Appendix a:* **Gray-Synth** - `CNOT` + \{R_z\}$, all-to-all.
+   * *Appendix a:* **Gray-Synth** - `CNOT` + $\{R_z\}$, all-to-all.
    * *Appendix b:* **Paulihedral** - `CNOT` + $\{R_x, R_y, R_z\}$, $G = (V, E)$.
-   * *Appendix c:* **Rustiq** `CNOT` $\{R_x, R_y, R_z\}$, all-to-all.
+   * *Appendix c:* **Rustiq** `CNOT` + $\{R_x, R_y, R_z\}$, all-to-all.
 13. **Pauli Grouping (QWC / FC) & Classical Shadows** *(Mục 7)* - Tối ưu cổng `CX` trong mạch $U = \prod_k e^{-i\theta_k P_k} \, P_k = \{X, Y, Z, I\}^{\otimes n}$ phải đo khi tính kỳ vọng $\langle H \rangle$.
 14. **Đo hàm tương quan thời gian (Loschmidt Echo, Green's functions, OTOC)** *(Mục 7)* - Đại lượng vật lý chuẩn để đánh giá chất lượng mô phỏng.
 15. **Boson-to-Qubit Encodings (Unary, Binary, Gray code)** *(Mục 7)*.
-16. **Fermion-to-Qubit Mappings (Jordan–Wigner, Parity, Bravyi–Kitaev)** *(Mục 7)* - *(Cần cho **Fermi–Hubbard**, **Phân tử** $$H_2$$ và **SYK**)*.
-17. **Quantum State Preparation (Isometry, Adiabatic, QET/QSVT filter)** *(Mục 7)* - Hiểu chi phí thực của hộp $V_\psi$.
+16. **Fermion-to-Qubit Mappings (Jordan–Wigner, Parity, Bravyi–Kitaev)** *(Mục 7)*.
+17. **Quantum State Preparation (Isometry, Adiabatic, QET/QSVT filter)** *(Mục 7)*.
 
 ### D - Mô phỏng Hamiltonian cốt lõi & Giảm thiểu nhiễu (NISQ)
 18. **Lie–Trotter–Suzuki Decomposition (bậc 1, 2, 2k)** *(Mục 1)* - Trụ cột tất định *(benchmark với **TFIM** và **Heisenberg**)*.
