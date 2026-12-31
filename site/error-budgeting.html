@@ -8149,6 +8149,177 @@ r = 5096 | error = 1.7376669e-10 | alpha = 117188.2879842
 </div>
 </div>
 </div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=494f7c01">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [49]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">expm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qiskit</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuantumCircuit</span><span class="p">,</span> <span class="n">transpile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.quantum_info</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparsePauliOp</span><span class="p">,</span> <span class="n">Operator</span><span class="p">,</span> <span class="n">state_fidelity</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_ibm_runtime.fake_provider</span><span class="w"> </span><span class="kn">import</span> <span class="n">FakeNighthawk</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_aer</span><span class="w"> </span><span class="kn">import</span> <span class="n">AerSimulator</span>
+
+<span class="n">J</span><span class="p">,</span> <span class="n">h_x</span><span class="p">,</span> <span class="n">h_z</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">6.0</span>
+<span class="n">init_bits</span> <span class="o">=</span> <span class="s2">"1100"</span>
+<span class="n">n</span> <span class="o">=</span> <span class="mi">4</span>
+
+<span class="c1"># 1. Sửa "XXII" -&gt; "XIII"</span>
+<span class="n">H_A</span> <span class="o">=</span> <span class="n">SparsePauliOp</span><span class="o">.</span><span class="n">from_list</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">"IIIX"</span><span class="p">,</span> <span class="o">-</span><span class="n">h_x</span><span class="p">),</span> <span class="p">(</span><span class="s2">"IIXI"</span><span class="p">,</span> <span class="o">-</span><span class="n">h_x</span><span class="p">),</span> <span class="p">(</span><span class="s2">"IXII"</span><span class="p">,</span> <span class="o">-</span><span class="n">h_x</span><span class="p">),</span> <span class="p">(</span><span class="s2">"XIII"</span><span class="p">,</span> <span class="o">-</span><span class="n">h_x</span><span class="p">)</span>
+<span class="p">])</span>
+<span class="n">H_B</span> <span class="o">=</span> <span class="n">SparsePauliOp</span><span class="o">.</span><span class="n">from_list</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">"IIZZ"</span><span class="p">,</span> <span class="o">-</span><span class="n">J</span><span class="p">),</span> <span class="p">(</span><span class="s2">"IZZI"</span><span class="p">,</span> <span class="o">-</span><span class="n">J</span><span class="p">),</span> <span class="p">(</span><span class="s2">"ZZII"</span><span class="p">,</span> <span class="o">-</span><span class="n">J</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"IIIZ"</span><span class="p">,</span> <span class="o">-</span><span class="n">h_z</span><span class="p">),</span> <span class="p">(</span><span class="s2">"IIZI"</span><span class="p">,</span> <span class="o">-</span><span class="n">h_z</span><span class="p">),</span> <span class="p">(</span><span class="s2">"IZII"</span><span class="p">,</span> <span class="o">-</span><span class="n">h_z</span><span class="p">),</span> <span class="p">(</span><span class="s2">"ZIII"</span><span class="p">,</span> <span class="o">-</span><span class="n">h_z</span><span class="p">)</span>
+<span class="p">])</span>
+
+<span class="n">U_exact</span> <span class="o">=</span> <span class="n">expm</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">t</span> <span class="o">*</span> <span class="p">(</span><span class="n">H_A</span> <span class="o">+</span> <span class="n">H_B</span><span class="p">)</span><span class="o">.</span><span class="n">to_matrix</span><span class="p">())</span>
+<span class="n">psi0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+<span class="n">psi0</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">init_bits</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span> <span class="o">=</span> <span class="mf">1.0</span>
+
+<span class="c1"># 2. Đảo dấu góc quay sang âm (-2.0 * tau * ...)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_H_A</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">tau</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+        <span class="n">qc</span><span class="o">.</span><span class="n">rx</span><span class="p">(</span><span class="o">-</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">tau</span> <span class="o">*</span> <span class="n">h_x</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+
+<span class="c1"># 3. Đổi rx -&gt; rz cho h_z và đảo dấu góc quay sang âm</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_H_B</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">tau</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+        <span class="n">qc</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+        <span class="n">qc</span><span class="o">.</span><span class="n">rz</span><span class="p">(</span><span class="o">-</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">tau</span> <span class="o">*</span> <span class="n">J</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+        <span class="n">qc</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+        <span class="n">qc</span><span class="o">.</span><span class="n">rz</span><span class="p">(</span><span class="o">-</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">tau</span> <span class="o">*</span> <span class="n">h_z</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_suzuki_step</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">tau</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">p</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">apply_H_A</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">tau</span><span class="p">)</span>
+        <span class="n">apply_H_B</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">tau</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">p</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">apply_H_A</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">tau</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
+        <span class="n">apply_H_B</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">tau</span><span class="p">)</span>
+        <span class="n">apply_H_A</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">tau</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">pk</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">4.0</span> <span class="o">-</span> <span class="mf">4.0</span> <span class="o">**</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)))</span>
+        <span class="n">apply_suzuki_step</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">pk</span> <span class="o">*</span> <span class="n">tau</span><span class="p">)</span>
+        <span class="n">apply_suzuki_step</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">pk</span> <span class="o">*</span> <span class="n">tau</span><span class="p">)</span>
+        <span class="n">apply_suzuki_step</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">pk</span><span class="p">)</span> <span class="o">*</span> <span class="n">tau</span><span class="p">)</span>
+        <span class="n">apply_suzuki_step</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">pk</span> <span class="o">*</span> <span class="n">tau</span><span class="p">)</span>
+        <span class="n">apply_suzuki_step</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">pk</span> <span class="o">*</span> <span class="n">tau</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build_step</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">tau</span><span class="p">):</span>
+    <span class="n">qc</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">apply_suzuki_step</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">tau</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">qc</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build_circuit</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
+    <span class="n">qc</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">init_bits</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">q</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"1"</span><span class="p">:</span>
+            <span class="n">qc</span><span class="o">.</span><span class="n">x</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+    <span class="n">tau</span> <span class="o">=</span> <span class="n">t</span> <span class="o">/</span> <span class="n">r</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">r</span><span class="p">):</span>
+        <span class="n">apply_suzuki_step</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">tau</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">qc</span>
+
+<span class="n">backend</span> <span class="o">=</span> <span class="n">FakeNighthawk</span><span class="p">()</span>
+<span class="n">sim</span> <span class="o">=</span> <span class="n">AerSimulator</span><span class="o">.</span><span class="n">from_backend</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"density_matrix"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">count_2q_ops</span><span class="p">(</span><span class="n">qc_t</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">qc_t</span><span class="o">.</span><span class="n">count_ops</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"cx"</span><span class="p">,</span> <span class="s2">"cz"</span><span class="p">,</span> <span class="s2">"ecr"</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">count_cx</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span> <span class="p">:</span> 
+    <span class="n">qc_t</span> <span class="o">=</span> <span class="n">transpile</span><span class="p">(</span><span class="n">build_circuit</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">),</span> <span class="n">backend</span><span class="p">,</span> <span class="n">optimization_level</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">seed_transpiler</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">count_2q_ops</span><span class="p">(</span><span class="n">qc_t</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">hw_fidelity</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span> <span class="p">:</span> 
+    <span class="n">U_step</span> <span class="o">=</span> <span class="n">Operator</span><span class="p">(</span><span class="n">build_step</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">t</span> <span class="o">/</span> <span class="n">r</span><span class="p">))</span><span class="o">.</span><span class="n">data</span> 
+    <span class="n">U_r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_power</span><span class="p">(</span><span class="n">U_step</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+    <span class="n">psi_r</span> <span class="o">=</span> <span class="n">U_r</span> <span class="o">@</span> <span class="n">psi0</span> 
+    <span class="n">qc_t</span> <span class="o">=</span> <span class="n">transpile</span><span class="p">(</span><span class="n">build_circuit</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">),</span> <span class="n">backend</span><span class="p">,</span> <span class="n">optimization_level</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">seed_transpiler</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+    <span class="n">qubits</span> <span class="o">=</span> <span class="n">qc_t</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">final_index_layout</span><span class="p">(</span><span class="n">filter_ancillas</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">qc_t</span><span class="o">.</span><span class="n">save_density_matrix</span><span class="p">(</span><span class="n">qubits</span><span class="o">=</span><span class="n">qubits</span><span class="p">)</span>
+    <span class="n">rho</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">qc_t</span><span class="p">)</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">data</span><span class="p">(</span><span class="mi">0</span><span class="p">)[</span><span class="s2">"density_matrix"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">state_fidelity</span><span class="p">(</span><span class="n">psi_r</span><span class="p">,</span> <span class="n">rho</span><span class="p">)),</span> <span class="n">count_2q_ops</span><span class="p">(</span><span class="n">qc_t</span><span class="p">)</span>
+
+<span class="n">d</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">**</span> <span class="n">n</span> 
+<span class="n">f1</span><span class="p">,</span> <span class="n">cx1</span> <span class="o">=</span> <span class="n">hw_fidelity</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">f2</span><span class="p">,</span> <span class="n">cx2</span> <span class="o">=</span> <span class="n">hw_fidelity</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+<span class="n">eps_cx</span> <span class="o">=</span> <span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">((</span><span class="n">f2</span> <span class="o">-</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">d</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">f1</span> <span class="o">-</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">d</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">cx2</span> <span class="o">-</span> <span class="n">cx1</span><span class="p">)</span>
+
+<span class="n">r_ref</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="mi">1</span> <span class="p">:</span> <span class="mi">512</span><span class="p">,</span>
+    <span class="mi">2</span> <span class="p">:</span> <span class="mi">256</span><span class="p">,</span> 
+    <span class="mi">4</span> <span class="p">:</span> <span class="mi">128</span><span class="p">,</span> 
+    <span class="mi">6</span> <span class="p">:</span> <span class="mi">64</span><span class="p">,</span> 
+    <span class="mi">8</span> <span class="p">:</span> <span class="mi">32</span>
+<span class="p">}</span>
+
+<span class="n">psi_ex</span> <span class="o">=</span> <span class="n">U_exact</span> <span class="o">@</span> <span class="n">psi0</span>
+
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">):</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">r_ref</span><span class="p">[</span><span class="n">p</span><span class="p">]</span>
+    <span class="n">U_r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_power</span><span class="p">(</span><span class="n">Operator</span><span class="p">(</span><span class="n">build_step</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">t</span> <span class="o">/</span> <span class="n">r</span><span class="p">))</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+    <span class="n">alpha</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">U_exact</span> <span class="o">-</span> <span class="n">U_r</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span> <span class="o">*</span> <span class="p">(</span><span class="n">r</span> <span class="o">**</span> <span class="n">p</span><span class="p">)</span>
+
+    <span class="n">n_cx</span> <span class="o">=</span> <span class="n">count_cx</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="n">count_cx</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">beta</span> <span class="o">=</span> <span class="n">eps_cx</span> <span class="o">*</span> <span class="n">n_cx</span>
+
+    <span class="n">r_star</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">alpha</span> <span class="o">/</span> <span class="n">beta</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">p</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">r_opt</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">r_star</span><span class="p">))</span>
+
+    <span class="n">U_r_opt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_power</span><span class="p">(</span><span class="n">Operator</span><span class="p">(</span><span class="n">build_step</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">t</span> <span class="o">/</span> <span class="n">r_opt</span><span class="p">))</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">r_opt</span><span class="p">)</span>
+    <span class="n">trotter_err</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">U_exact</span> <span class="o">-</span> <span class="n">U_r_opt</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+
+    <span class="n">qc_t</span> <span class="o">=</span> <span class="n">transpile</span><span class="p">(</span><span class="n">build_circuit</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r_opt</span><span class="p">),</span> <span class="n">backend</span><span class="p">,</span> <span class="n">optimization_level</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">seed_transpiler</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+    <span class="n">qubits</span> <span class="o">=</span> <span class="n">qc_t</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">final_index_layout</span><span class="p">(</span><span class="n">filter_ancillas</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">qc_t</span><span class="o">.</span><span class="n">save_density_matrix</span><span class="p">(</span><span class="n">qubits</span><span class="o">=</span><span class="n">qubits</span><span class="p">)</span>
+    <span class="n">rho_opt</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">qc_t</span><span class="p">)</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">data</span><span class="p">(</span><span class="mi">0</span><span class="p">)[</span><span class="s2">"density_matrix"</span><span class="p">]</span>
+    <span class="n">total_fid</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">state_fidelity</span><span class="p">(</span><span class="n">psi_ex</span><span class="p">,</span> <span class="n">rho_opt</span><span class="p">))</span>
+    <span class="n">cx_opt</span> <span class="o">=</span> <span class="n">count_2q_ops</span><span class="p">(</span><span class="n">qc_t</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"p=</span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2"> | alpha=</span><span class="si">{</span><span class="n">alpha</span><span class="si">:</span><span class="s2">8.3f</span><span class="si">}</span><span class="s2"> | beta=</span><span class="si">{</span><span class="n">beta</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> | "</span>
+        <span class="sa">f</span><span class="s2">"r*=</span><span class="si">{</span><span class="n">r_star</span><span class="si">:</span><span class="s2">5.2f</span><span class="si">}</span><span class="s2"> -&gt; r_opt=</span><span class="si">{</span><span class="n">r_opt</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> | CX=</span><span class="si">{</span><span class="n">cx_opt</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2"> | "</span>
+        <span class="sa">f</span><span class="s2">"trotter_err=</span><span class="si">{</span><span class="n">trotter_err</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> | total_fid=</span><span class="si">{</span><span class="n">total_fid</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+
+<span class="c1"># p = 8</span>
+<span class="c1"># for r in (2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096):</span>
+<span class="c1">#     U_step = Operator(build_step(p, t / r)).data</span>
+<span class="c1">#     U_r = np.linalg.matrix_power(U_step, r)</span>
+<span class="c1">#     err = float(np.linalg.norm(U_exact - U_r, 2))</span>
+<span class="c1">#     alpha = err * (r ** p)</span>
+<span class="c1">#     print(f"r = {r:4d} | error = {err:.7e} | alpha = {alpha:.7f}")</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>p=1 | alpha=   4.025 | beta=0.0106 | r*=19.49 -&gt; r_opt=19 | CX= 114 | trotter_err=0.23865 | total_fid=0.80594
+p=2 | alpha=  34.085 | beta=0.0106 | r*=18.60 -&gt; r_opt=19 | CX= 114 | trotter_err=0.10320 | total_fid=0.81522
+p=4 | alpha= 451.918 | beta=0.0530 | r*= 8.06 -&gt; r_opt= 8 | CX= 240 | trotter_err=0.80733 | total_fid=0.63006
+p=6 | alpha= 373.672 | beta=0.2650 | r*= 3.64 -&gt; r_opt= 4 | CX= 600 | trotter_err=0.37802 | total_fid=0.37503
+p=8 | alpha=  77.076 | beta=1.3251 | r*= 1.98 -&gt; r_opt= 2 | CX=1500 | trotter_err=0.10126 | total_fid=0.13879
+</pre>
+</div>
+</div>
+</div>
+</div>
 </div>
 </main>
 </body>
