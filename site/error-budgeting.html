@@ -7832,6 +7832,62 @@ $$F_{\text{tot}}(r) \approx (1 - 2^{-n}) e^{-\lambda r}\left(1 - \tilde{\alpha} 
 <li>Với $S_4 \ (p = 4):$ 1/5 thuật toán và 4/5 nhiễu cổng.</li>
 <li>...</li>
 </ul>
+<hr/>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=603822f0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="C%C3%A0i-%C4%91%E1%BA%B7t-th%E1%BB%B1c-t%E1%BA%BF">Cài đặt thực tế<a class="anchor-link" href="#C%C3%A0i-%C4%91%E1%BA%B7t-th%E1%BB%B1c-t%E1%BA%BF">¶</a></h2><p>Với:</p>
+<p>$$
+\alpha \approx \varepsilon_{\text{algo}} \cdot r^p \qquad
+\beta \approx n_{\text{2q}} \varepsilon_{\text{2q}} + \frac {\tau_{\text{step}}} {T_{\text{eff}}}
+$$</p>
+<p>ta có:</p>
+<p>$$
+r^* = \left(\frac {p\alpha} \beta \right)^{\frac 1 {p + 1}} 
+$$</p>
+<p>Trong cài đặt thực tế, chúng ta cần phải ước lượng lỗi của thuật toán $\varepsilon_{\text{algo}}$, mà ở đó viết ra tường minh là:</p>
+<p>$$
+\alpha = \big\Vert{}U_{\text{exact}} - U_{r_{\text{ref}}}\big\Vert{}_2 \cdot r_{\text{ref}}^{\,p}, \qquad U_{\text{exact}} = e^{-iHt}, \quad U_r = \big(S_p(t/r)\big)^r \tag{6}
+$$</p>
+<p>và lỗi 2-qubit trung bình $\varepsilon_{\text{2q}}$, thời gian chạy thêm 1 bước $\tau_{\text{step}}$ và thời gain suy giảm pha / năng lượng hiệu dụng của $n$ qubits để tính $\beta$. Tuy nhiên chúng ta sẽ không dùng công thức quá rườm rà đó, mà sẽ dùng công thức rối rắm hơn, với công thức xấp xỉ độ trung thực cảu mạch phần tức dựa trên mô hình nhiễu khử cực toàn cục ($F_{\text{hw}}$ của global depolarizing noise):</p>
+<p>$$
+F_{\text{hw}}(\text{CX}) \approx \left(1 - \frac{1}{2^n}\right)e^{-\varepsilon_{\text{CX}}^{\text{eff}}\,\text{CX}} + \frac{1}{2^n}
+$$</p>
+<p>lấy logarit tỉ số giữa hai mạch $S_2$ ở $r = 1$ và $r = 2$ (đề triệt tiêu hằng số biên $\beta_0$) rồi nhân với $n_{\text{2q}}(p)$:</p>
+<p>$$
+\varepsilon_{\text{CX}}^{\text{eff}} = -\frac{1}{\text{CX}_2 - \text{CX}_1}\ln\!\left(\frac{F_{\text{hw}}(2) - 1/2^n}{F_{\text{hw}}(1) - 1/2^n}\right), \qquad \beta = \varepsilon_{\text{CX}}^{\text{eff}} \cdot n_{2q}(p) \tag{7}
+$$</p>
+<hr/>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=26dc6954">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Ví dụ 1:</strong> Xét vòng $n = 6$ qubit, $H = H_{\text{field}} + H_{\text{odd}} + H_{\text{even}}$, với:</p>
+<p>$$
+H_{\text{field}} = \sum_{i=0}^{5} \left(h_x X_i + (-1)^i h_z Z_i\right) 
+$$</p>
+<p>$$
+H_{\text{even}} = \sum_{(i,j)\in E_{\text{even}}} \left(J_x X_i X_j + J_y Y_i Y_j + J_z Z_i Z_j\right), \quad E_{\text{even}} = \{(0,1),(2,3),(4,5)\} 
+$$</p>
+<p>$$
+H_{\text{odd}} = \sum_{(i,j)\in E_{\text{odd}}} \left(J_x X_i X_j + J_y Y_i Y_j + J_z Z_i Z_j\right), \quad E_{\text{odd}} = \{(1,2),(3,4),(5,0)\} 
+$$</p>
+<p>Các tham số cho sẵn: $J_x = 1.0, J_y = 0.7, J_z = 0.4, h_x = 0.6, h_z = 0.5$, thời gian mô phỏng $t = 2.0$.</p>
+<p>Trạng thái ban đầu: trạng thái Néel $\vert \psi_0 \rangle = \vert 010101 \rangle$.</p>
+<p>Tìm $r*$ tương ứng với $S_1, S_2, S_4, S_8$.</p>
 </div>
 </div>
 </div>
@@ -7840,7 +7896,7 @@ $$F_{\text{tot}}(r) \approx (1 - 2^{-n}) e^{-\lambda r}\left(1 - \tilde{\alpha} 
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
@@ -8008,6 +8064,74 @@ p=4 | alpha=19.130 | beta=1.2845 | r*=2.26 -&gt; 2
 p=8 | alpha=0.479 | beta=36.1709 | r*=0.78 -&gt; 1
 </pre>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=04969d35">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Nên chọn $r_{\text{ref}}$ như thế nào?</p>
+<p>Chọn làm sao mà giữ $\text{err}$ ở ngưỡng an toàn $[10^{-10}, 10^{-1}]$, và $\alpha(r)$ so với $\alpha(2 \cdot r)$ lệch nhau ít.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0fe2b3d3">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">pp</span> <span class="o">=</span> <span class="mi">4</span>
+
+<span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">512</span><span class="p">,</span> <span class="mi">1024</span><span class="p">,</span> <span class="mi">2048</span><span class="p">,</span> <span class="mi">5096</span><span class="p">)</span> <span class="p">:</span> 
+    <span class="n">U_r</span> <span class="o">=</span> <span class="n">mat_pow</span><span class="p">(</span><span class="n">Operator</span><span class="p">(</span><span class="n">build_step</span><span class="p">(</span><span class="n">pp</span><span class="p">,</span> <span class="n">t</span> <span class="o">/</span> <span class="n">r</span><span class="p">))</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+    <span class="n">err</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">U_exact</span> <span class="o">-</span> <span class="n">U_r</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+    <span class="n">alpha</span> <span class="o">=</span> <span class="n">err</span> <span class="o">*</span> <span class="p">(</span><span class="n">r</span> <span class="o">**</span> <span class="n">pp</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"r = </span><span class="si">{</span><span class="n">r</span><span class="si">}</span><span class="s2"> | error = </span><span class="si">{</span><span class="n">err</span><span class="si">:</span><span class="s2">.7e</span><span class="si">}</span><span class="s2"> | alpha = </span><span class="si">{</span><span class="n">alpha</span><span class="si">:</span><span class="s2">.7f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>r = 2 | error = 1.5829624e+00 | alpha = 25.3273977
+r = 4 | error = 1.1627425e-01 | alpha = 29.7662070
+r = 8 | error = 4.2652423e-03 | alpha = 17.4704326
+r = 16 | error = 2.9190314e-04 | alpha = 19.1301645
+r = 32 | error = 1.8694557e-05 | alpha = 19.6026636
+r = 64 | error = 1.1756181e-06 | alpha = 19.7235989
+r = 128 | error = 7.3589382e-08 | alpha = 19.7539993
+r = 256 | error = 4.6011138e-09 | alpha = 19.7616334
+r = 512 | error = 2.8812092e-10 | alpha = 19.7995187
+r = 1024 | error = 3.6021201e-11 | alpha = 39.6057292
+r = 2048 | error = 5.9838339e-11 | alpha = 1052.6871910
+r = 5096 | error = 1.7376669e-10 | alpha = 117188.2879842
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=88850db7">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Chúng ta có thể thấy từ đoạn $r : 16 \to 512$ khá là ổn định khi $\alpha \approx 19....$ và sau đó khi chạm đến mốc $e-11$ thì bắt đầu hỗn loạn. Vì vậy chúng ta có thể chọn ngay $r = 16 \ (32, 64, 128, 256)$.</p>
 </div>
 </div>
 </div>
