@@ -56,10 +56,10 @@ Các chủ đề được sắp xếp theo thứ tự tôi đề xuất, vì nó
 17. **Quantum State Preparation (Isometry, Adiabatic, QET/QSVT filter)** *(Mục 7)*.
 
 ### D - Mô phỏng Hamiltonian cốt lõi & Giảm thiểu nhiễu (NISQ)
-18. **Lie–Trotter–Suzuki Decomposition (bậc 1, 2, 2k)** *(Mục 1)*.
+18. **Lie–Trotter–Suzuki Decomposition** *(Mục 1)*.
 19. **Error Budgeting (Algorithmic vs. Hardware Error)** *(Mục 2)* - Tìm điểm uốn tối ưu $r^*$ của số bước Trotter trên `FakeBackend`.
 20. **Error Mitigation (ZNE, PEC, Readout, Pauli Twirling, DD)** *(Mục 2)* - Khử nhiễu phần cứng khi mô phỏng trên máy thật / `FakeBackend`.
-21. **qDRIFT & qSWIFT** *(Mục 1)* - Trụ cột lấy mẫu ngẫu nhiên *(so sánh với Trotter trên **SYK** và **Hóa học lượng tử**)*.
+21. **qDRIFT & qSWIFT** *(Mục 1)*.
 22. **Multi-Product Formulas (MPF - bản ngoại suy cổ điển)** *(Mục 1)* - Giảm sai số bậc thấp mà không tăng độ sâu quá lớn.
 
 ### E - Nhánh Biến phân & Thời gian ảo (Bổ trợ cho tìm trạng thái cơ bản)
