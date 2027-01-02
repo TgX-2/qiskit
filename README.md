@@ -59,26 +59,27 @@ Các chủ đề được sắp xếp theo thứ tự tôi đề xuất, vì nó
 18. **Lie–Trotter–Suzuki Decomposition** *(Mục 1)*.
 19. **Error Budgeting (Algorithmic vs. Hardware Error)** *(Mục 2)* - Tìm điểm uốn tối ưu $r^*$ của số bước Trotter trên `FakeBackend`.
 20. **Error Mitigation (ZNE, PEC, Readout, Pauli Twirling, DD)** *(Mục 2)* - Khử nhiễu phần cứng khi mô phỏng trên máy thật / `FakeBackend`.
-21. **qDRIFT & qSWIFT** *(Mục 1)*.
-22. **Multi-Product Formulas (MPF - bản ngoại suy cổ điển)** *(Mục 1)* - Giảm sai số bậc thấp mà không tăng độ sâu quá lớn.
+21. **qDRIFT** *(Mục 1)*.
+22. **qSWIFT** *(Mục 1)*.
+23. **Multi-Product Formulas (MPF - bản ngoại suy cổ điển)** *(Mục 1)* - Giảm sai số bậc thấp mà không tăng độ sâu quá lớn.
 
 ### E - Nhánh Biến phân & Thời gian ảo (Bổ trợ cho tìm trạng thái cơ bản)
-23. **Thiết kế Ansatz & Parameter-Shift Rule** *(Mục 3)* - Cần cho VQE và VQS.
-24. **VQE (Variational Quantum Eigensolver)** *(Mục 3)* - Tìm trạng thái cơ bản trên mạch nông *(thử với **TFIM** / **$H_2$**)*.
-25. **QITE & QLanczos** *(Mục 3)* - Tiến hóa thời gian ảo, tránh bẫy gradient của VQE.
-26. **VQS (McLachlan & TDVQA)** *(Mục 3)* - Mô phỏng động lực học thời gian thực bằng mạch nông.
+24. **Thiết kế Ansatz & Parameter-Shift Rule** *(Mục 3)* - Cần cho VQE và VQS.
+25. **VQE (Variational Quantum Eigensolver)** *(Mục 3)* - Tìm trạng thái cơ bản trên mạch nông *(thử với **TFIM** / **$H_2$**)*.
+26. **QITE & QLanczos** *(Mục 3)* - Tiến hóa thời gian ảo, tránh bẫy gradient của VQE.
+27. **VQS (McLachlan & TDVQA)** *(Mục 3)* - Mô phỏng động lực học thời gian thực bằng mạch nông.
 
 ### F - Mô phỏng Nâng cao & Chịu lỗi (FTQC)
-27. **Linear Combination of Unitaries (LCU) & Chuỗi Taylor** *(Mục 1)* - **Prerequisite** cho MPF bản lượng tử, Qubitization và Composite Simulation.
-28. **Multi-Product Formulas (MPF - bản LCU)** *(Mục 1)* - Ghép kết hợp lượng tử bằng LCU.
-29. **Biên dịch lai (Composite / Hybrid Simulation, qFLO / qFlow)** *(Mục 1)* - Kết hợp tối ưu Trotter + qDRIFT + MPF + LCU.
-30. **Hệ phụ thuộc thời gian (Dyson Series, Magnus & Interaction Picture)** *(Mục 1)* - Mở rộng sang $H(t)$.
-31. **Phân rã độ sâu cố định (CSD & Cartan / KAK Decomposition)** *(Mục 1)* - Tối ưu đặc biệt cho hệ spin 1D đại số Lie đóng.
-32. **Tổng quát hóa Khuếch đại biên độ (Amplitude Amplification)** *(Mục 5)* & **Fixed-Point Quantum Search** *(Mục 5)* - Tăng xác suất *post-selection* cho LCU/HHL và làm cầu nối sang QSP.
-33. **Thuật toán HHL** *(Mục 1)* - Ứng dụng kết hợp QPE + mô phỏng $e^{iAt}$ + Uncomputation.
-34. **Quantum Walk (Szegedy) & Qubitization / Block-Encoding** *(Mục 1)* - Nhúng ma trận không Unitary để mô phỏng tối ưu.
-35. **QSVT & QSP** *(Mục 1)* - Khung lý thuyết tối hậu thống nhất toàn bộ đại số tuyến tính lượng tử.
-36. **Đo hội chứng lỗi (Mã lặp 3-qubit)** & **Gottesman–Knill / Magic State Distillation** *(Mục 2)* - Hiểu ước lượng tài nguyên *T-count / T-depth* trên máy FTQC.
+28. **Linear Combination of Unitaries (LCU) & Chuỗi Taylor** *(Mục 1)* - **Prerequisite** cho MPF bản lượng tử, Qubitization và Composite Simulation.
+29. **Multi-Product Formulas (MPF - bản LCU)** *(Mục 1)* - Ghép kết hợp lượng tử bằng LCU.
+30. **Biên dịch lai (Composite / Hybrid Simulation, qFLO / qFlow)** *(Mục 1)* - Kết hợp tối ưu Trotter + qDRIFT + MPF + LCU.
+31. **Hệ phụ thuộc thời gian (Dyson Series, Magnus & Interaction Picture)** *(Mục 1)* - Mở rộng sang $H(t)$.
+32. **Phân rã độ sâu cố định (CSD & Cartan / KAK Decomposition)** *(Mục 1)* - Tối ưu đặc biệt cho hệ spin 1D đại số Lie đóng.
+33. **Tổng quát hóa Khuếch đại biên độ (Amplitude Amplification)** *(Mục 5)* & **Fixed-Point Quantum Search** *(Mục 5)* - Tăng xác suất *post-selection* cho LCU/HHL và làm cầu nối sang QSP.
+34. **Thuật toán HHL** *(Mục 1)* - Ứng dụng kết hợp QPE + mô phỏng $e^{iAt}$ + Uncomputation.
+35. **Quantum Walk (Szegedy) & Qubitization / Block-Encoding** *(Mục 1)* - Nhúng ma trận không Unitary để mô phỏng tối ưu.
+36. **QSVT & QSP** *(Mục 1)* - Khung lý thuyết tối hậu thống nhất toàn bộ đại số tuyến tính lượng tử.
+37. **Đo hội chứng lỗi (Mã lặp 3-qubit)** & **Gottesman–Knill / Magic State Distillation** *(Mục 2)* - Hiểu ước lượng tài nguyên *T-count / T-depth* trên máy FTQC.
 
 ---
 
